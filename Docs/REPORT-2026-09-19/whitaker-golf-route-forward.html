@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitaker Golf — Where We Are &amp; The Route Forward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1F4D3A;
+    --green-deep: #16382B;
+    --cream: #F7F5EF;
+    --gold: #C6A96B;
+    --gold-soft: #E3D4B0;
+    --charcoal: #2B2B2B;
+    --muted: #6B6B6B;
+    --rule: #E2DED4;
+    --flag: #A8442A;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--green-deep);
+    color: var(--charcoal);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+  }
+  .page {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--cream);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--green);
+    color: var(--cream);
+    padding: 64px 72px 56px;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px; top: -140px;
+    width: 440px; height: 440px;
+    background: radial-gradient(circle, rgba(198,169,107,0.20) 0%, transparent 70%);
+  }
+  .hero-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    position: relative; z-index: 2; gap: 24px;
+    padding-bottom: 26px; margin-bottom: 30px;
+    border-bottom: 1px solid rgba(198,169,107,0.35);
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 50px; line-height: 1.08; letter-spacing: -0.01em;
+    position: relative; z-index: 2; margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero .lede {
+    font-size: 17px; color: rgba(247,245,239,0.82);
+    max-width: 640px; position: relative; z-index: 2;
+    font-weight: 300;
+  }
+  .meta-row {
+    display: flex; gap: 34px; flex-wrap: wrap;
+    position: relative; z-index: 2; margin-top: 30px;
+    padding-top: 24px; border-top: 1px solid rgba(198,169,107,0.22);
+  }
+  .meta-row div { font-size: 12px; color: rgba(247,245,239,0.65); letter-spacing: 0.04em; }
+  .meta-row strong { display: block; color: var(--gold-soft); font-size: 13px; letter-spacing: 0.02em; font-weight: 700; margin-top: 3px; }
+
+  /* ── BODY ── */
+  main { padding: 0 72px 64px; }
+  section { padding: 52px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-family: var(--serif); font-weight: 700; font-size: 33px;
+    color: var(--green); line-height: 1.15; margin-bottom: 10px;
+  }
+  h2 .num {
+    font-family: var(--sans); font-size: 12px; font-weight: 900;
+    color: #9C7F3E; letter-spacing: 0.2em; display: block;
+    margin-bottom: 10px;
+  }
+  h3 {
+    font-family: var(--serif); font-weight: 600; font-size: 23px;
+    color: var(--green); margin: 30px 0 10px;
+  }
+  h4 {
+    font-family: var(--sans); font-weight: 900; font-size: 12px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--green);
+    margin: 26px 0 10px;
+  }
+  p { margin-bottom: 14px; }
+  p.lede-inline { font-size: 18px; color: var(--charcoal); font-weight: 400; }
+  .sub { color: var(--muted); font-size: 15px; }
+  ul, ol { margin: 0 0 16px 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--green); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  strong { color: var(--green-deep); font-weight: 700; }
+
+  /* ── CALLOUTS ── */
+  .flag {
+    background: #FBF1EC; border-left: 4px solid var(--flag);
+    padding: 30px 30px 30px; margin: 26px 0; border-radius: 2px;
+  }
+  .flag h4 { color: var(--flag); margin: 0 0 12px; }
+  .flag p { margin-bottom: 12px; }
+  .note {
+    background: rgba(31,77,58,0.05); border-left: 4px solid var(--green);
+    padding: 26px 30px 28px; margin: 26px 0; border-radius: 2px;
+  }
+  .note h4 { margin: 0 0 12px; }
+  .note p { margin-bottom: 12px; }
+  .quote {
+    font-family: var(--serif); font-size: 22px; font-style: italic;
+    color: var(--green); border-left: 3px solid var(--gold);
+    padding: 6px 0 6px 24px; margin: 24px 0; line-height: 1.45;
+  }
+
+  /* ── STATUS LIST ── */
+  .done-list { list-style: none; margin-left: 0; }
+  .done-list li {
+    position: relative; padding-left: 32px; margin-bottom: 12px;
+  }
+  .done-list li::before {
+    content: "✓"; position: absolute; left: 2px; top: 0;
+    color: #2E7D5B; font-weight: 900; font-size: 15px; line-height: 1.6;
+  }
+  .open-list { list-style: none; margin-left: 0; }
+  .open-list li { position: relative; padding-left: 32px; margin-bottom: 12px; }
+  .open-list li::before {
+    content: "→"; position: absolute; left: 2px; top: 0;
+    color: var(--gold); font-weight: 900; line-height: 1.6;
+  }
+
+  /* ── TABLES ── */
+  table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+  th {
+    text-align: left; font-family: var(--sans); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--green);
+    padding: 0 12px 10px 0; border-bottom: 2px solid var(--green);
+  }
+  td { padding: 13px 12px 13px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td.price { font-weight: 900; color: var(--green-deep); white-space: nowrap; }
+  tr.highlight { background: rgba(198,169,107,0.12); }
+  tr.highlight td { border-bottom-color: var(--gold-soft); }
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 900;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--gold); color: var(--green-deep);
+    padding: 3px 8px; border-radius: 2px; margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag.green { background: var(--green); color: var(--cream); }
+
+  /* ── DECISION CARDS ── */
+  .decision {
+    border: 1px solid var(--rule); border-top: 3px solid var(--gold);
+    background: #FFFFFF; padding: 24px 26px; margin: 18px 0;
+    border-radius: 2px;
+  }
+  .decision .dnum {
+    font-family: var(--sans); font-size: 11px; font-weight: 900;
+    letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase;
+  }
+  .decision h4 { margin: 6px 0 8px; font-size: 14px; letter-spacing: 0.06em; }
+  .decision p { margin-bottom: 8px; font-size: 15px; }
+  .decision .owner {
+    font-size: 12px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.1em; font-weight: 700; margin-top: 12px;
+  }
+  .decision .owner span { color: var(--green); }
+
+  /* ── ROADMAP ── */
+  .roadmap { margin: 26px 0; }
+  .phase {
+    display: grid; grid-template-columns: 130px 1fr; gap: 24px;
+    padding: 20px 0; border-bottom: 1px dashed var(--rule);
+  }
+  .phase:last-child { border-bottom: none; }
+  .phase .when {
+    font-family: var(--sans); font-size: 12px; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--green);
+    padding-top: 3px;
+  }
+  .phase .when small { display: block; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); text-transform: none; margin-top: 5px; font-size: 12px; }
+  .phase h4 { margin-top: 0; }
+
+  /* ── KPI ── */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+  .kpi {
+    background: var(--green); color: var(--cream); padding: 22px 20px;
+    border-radius: 2px;
+  }
+  .kpi .big {
+    font-family: var(--serif); font-size: 34px; font-weight: 600;
+    color: var(--gold); line-height: 1; margin-bottom: 8px;
+  }
+  .kpi .lbl { font-size: 13px; color: rgba(247,245,239,0.85); }
+
+  footer {
+    background: var(--green-deep); color: rgba(247,245,239,0.7);
+    padding: 40px 72px; font-size: 13px;
+  }
+  footer strong { color: var(--gold-soft); display: block; margin-bottom: 6px; font-size: 15px; font-family: var(--serif); }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; max-width: 100%; }
+    section { page-break-inside: auto; }
+    h2, h3, h4 { page-break-after: avoid; }
+    table, .decision, .flag, .note, .kpi, .phase { page-break-inside: avoid; }
+    .hero { padding: 40px; }
+    main { padding: 0 40px 40px; }
+  }
+  @media screen and (max-width: 720px) {
+    .hero { padding: 40px 26px; }
+    .hero h1 { font-size: 34px; }
+    main { padding: 0 26px 40px; }
+    h2 { font-size: 26px; }
+    .kpis { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; gap: 8px; }
+    footer { padding: 30px 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">J Whitaker Academy</div>
+      </div>
+      <div class="eyebrow" style="text-align:right;">Prepared 19 September 2026</div>
+    </div>
+    <h1>Where We Are,<br>&amp; The Route <em>Forward</em></h1>
+    <p class="lede">A clear-eyed look at what's been built, what isn't working, and the decisions that turn a set of good ideas into a business that earns through the winter.</p>
+    <div class="meta-row">
+      <div>Prepared for<strong>James Whitaker, PGA Professional</strong></div>
+      <div>Review meeting<strong>Friday 26 September 2026</strong></div>
+      <div>Prepared by<strong>Adam Box &amp; Beatrice Box</strong></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ 1. THE HEADLINE ══ -->
+    <section>
+      <h2><span class="num">01 — The headline</span>You don't need more followers.<br>You need the shop open, and something to sell.</h2>
+      <p class="lede-inline">Everything else in this document follows from one discovery, so let's deal with it first.</p>
+
+      <div class="flag">
+        <h4>⚠ Your website has not been live for around five months</h4>
+        <p>As of today, <strong>there is no live website at jwgolf.co.uk.</strong> The domain points to an empty holding page with a broken security certificate. Anyone who has searched for you since roughly April has found that — not your old site, and not the new one we've been building.</p>
+        <p style="margin-bottom:0;">Your <strong>email is completely unaffected</strong>, and your <strong>domain is safe and still yours</strong> (registered with UK2 until April 2027). Nothing has been lost — we hold a full copy of all 51 pages of your original site. But the front door has been shut for five months.</p>
+      </div>
+
+      <p><strong>Why this matters more than anything else:</strong> it means the good work isn't the problem — the problem is that nobody can see it. Every conversation about Instagram followers, content, or packages currently leads to a dead end, because there is nowhere for an interested golfer to land.</p>
+
+      <p>So the single most valuable thing that can happen this week is <strong>turning your website back on</strong>. It takes about ten minutes of your time. It is the foundation for every other recommendation in this document.</p>
+    </section>
+
+    <!-- ══ 2. WHAT WE'VE BUILT ══ -->
+    <section>
+      <h2><span class="num">02 — What's already been done</span>A great deal of work is sitting ready to go.</h2>
+      <p>To be clear about where things stand: a substantial amount of high-quality work has been produced over the past months. It is good work. It simply hasn't been switched on.</p>
+
+      <h4>Built and ready</h4>
+      <ul class="done-list">
+        <li><strong>A new website</strong> — modern, fast, mobile-first, with your real coaching photographs throughout. Currently live only on a private preview link.</li>
+        <li><strong>Your credentials put front and centre</strong> — PGA Professional, Leeds &amp; District Head Coach, The Belfry, Oulton Hall, Moor Allerton, 50+ European Tour professionals fitted, published in <em>Today's Golfer</em>, <em>National Club Golfer</em> and <em>Golfshake</em>.</li>
+        <li><strong>"One Clear Fix" turned from a slogan into a method</strong> — Diagnose → One Clear Fix → Measurable Marker → Practise Until Next Time. This is a genuine point of difference.</li>
+        <li><strong>Booking friction removed</strong> — tap-to-call and email in the header of every page.</li>
+        <li><strong>A brand pack</strong> — forest green, gold and cream, with typography and layout rules. Sent to you in August.</li>
+        <li><strong>A 30-day business plan</strong> — sent to you in August.</li>
+      </ul>
+
+      <div class="note">
+        <h4>The honest summary</h4>
+        <p style="margin-bottom:0;">You have a finished shop with the lights on inside and the shutters still down. The work is done — the switch simply hasn't been thrown.</p>
+      </div>
+    </section>
+
+    <!-- ══ 3. WHY IT STALLED ══ -->
+    <section>
+      <h2><span class="num">03 — Why it stalled</span>Ideas have been bouncing around without decisions being made.</h2>
+      <p>This is a fair observation, not a criticism — it's the most common way good projects stall. But naming it clearly is how we fix it.</p>
+
+      <h4>What has actually been happening</h4>
+      <ul>
+        <li><strong>Content waiting on answers.</strong> Several pieces of the website cannot go live until you confirm some facts about your own business. These questions have been asked four times since August and are still unanswered.</li>
+        <li><strong>The website waiting on the domain.</strong> The new site is finished but can't go live until the domain is repointed — a ten-minute job that nobody has had the access to do.</li>
+        <li><strong>Ideas waiting on a decision.</strong> Winter packages, social content, email templates and the resilience story have all been discussed and none have been chosen.</li>
+      </ul>
+
+      <h4>The questions we still need answers to</h4>
+      <p class="sub">These are the five that unblock the most work. Each is a two-minute answer.</p>
+      <table>
+        <thead><tr><th style="width:52%">Question</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Are the testimonials on your old site real clients?</strong> (Mark Thompson, Sarah Johnson, Tom Williams — and Mark Speight)</td><td>If they aren't verified, they can't stay on a site with your name on it. If they are, they're valuable proof.</td></tr>
+          <tr><td><strong>Nike or Titleist?</strong> Your old site claims both.</td><td>One is historical (the Nike academy), one may be current. We need to state both correctly.</td></tr>
+          <tr><td><strong>Are your prices still current?</strong> (£50/hr, £25 half-hour, £120 for 3 hours, £360 for 10 hours, free fitting)</td><td>We can't publish a price list you haven't signed off — and the winter packages depend on this.</td></tr>
+          <tr><td><strong>Where exactly do you teach, and what's the address?</strong></td><td>"Where do I turn up?" is the most common question before someone books.</td></tr>
+          <tr><td><strong>Do you have indoor or covered facilities?</strong></td><td>This decides whether we can sell winter packages at all, and how we describe them.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══ 4. THE INSTAGRAM QUESTION ══ -->
+    <section>
+      <h2><span class="num">04 — The Instagram question</span>100 followers will not start you earning. Here's what will.</h2>
+      <p>You said that if you gain 100 followers on Instagram, you can start earning money. We've looked at this carefully, and we have to be straight with you: <strong>that isn't how it works.</strong></p>
+
+      <p>Platform payouts on Instagram require around ten thousand followers, not one hundred. At a hundred followers you are in "friends and existing pupils" territory — which is genuinely valuable, but not because of the number.</p>
+
+      <div class="quote">Instagram doesn't bring you golfers. It convinces a golfer who is already interested that you're worth booking. Its job is proof, not reach.</div>
+
+      <h4>What actually pays, ranked by speed to money</h4>
+      <table>
+        <thead><tr><th>Where the money actually is</th><th style="width:22%">Realistic by Christmas</th><th style="width:14%">Effort</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td><strong>Offering a winter package directly to your existing pupils</strong> — a message to people who already know you. Three sales is around £1,200.</td><td class="price">£800–£1,200</td><td>Low</td></tr>
+          <tr><td><strong>Christmas gift vouchers</strong> — lesson vouchers sold in November and December, redeemed in the new year.</td><td class="price">£400–£1,000</td><td>Low</td></tr>
+          <tr><td><strong>Converting existing bookings into blocks</strong> — turning single lessons into six-lesson packages.</td><td class="price">£500–£900</td><td>Low</td></tr>
+          <tr><td><strong>One corporate or group session</strong> — a Christmas party, a society day, a group booking.</td><td class="price">£400–£1,200</td><td>Medium</td></tr>
+          <tr><td><strong>Growing Instagram to 100+ followers</strong></td><td class="price" style="color:var(--flag)">£0–£150</td><td>High</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-bottom:0;"><strong>The bottom line:</strong> three messages to people you already know will out-earn three months of content. Instagram is worth doing — but it's the shop window, not the till.</p>
+    </section>
+
+    <!-- ══ 5. THE WINTER PLAN ══ -->
+    <section>
+      <h2><span class="num">05 — The winter plan</span>Four products that earn from October to March.</h2>
+      <p>The problem with selling only one-off lessons is that they die in the winter — fewer daylight hours, quieter courses, players drifting away. Every successful coach we looked at solves this the same way: <strong>a named, dated programme sold in advance.</strong></p>
+
+      <p>You sent us four excellent examples from other coaches. We've used their real prices to make sure yours are set correctly — and the finding is that <strong>you are underpriced for what you offer.</strong> You out-credential every coach in that set. You should be charging like it.</p>
+
+      <h4>Your winter line-up</h4>
+      <table>
+        <thead><tr><th style="width:30%">Product</th><th style="width:14%">Price</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>The One Clear Fix</strong></td>
+            <td class="price">£89</td>
+            <td>A one-hour TrackMan diagnosis, your single priority, and a written 30-day plan. The easy first step — and the perfect Christmas gift.</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Winter One Clear Fix</strong> <span class="tag">The one to push</span></td>
+            <td class="price">£399</td>
+            <td>Eight hours of coaching across October–March, with TrackMan analysis each block, a written winter plan, and check-ins between sessions. Limited to ten places.</td>
+          </tr>
+          <tr>
+            <td><strong>Winter Membership</strong></td>
+            <td class="price">£105<span style="font-size:13px">/month</span></td>
+            <td>Two sessions a month through the winter, plus updates to your plan, with a spring assessment booked up front. This is the one that keeps paying in February.</td>
+          </tr>
+          <tr>
+            <td><strong>The Full-Day Experience</strong></td>
+            <td class="price">£399</td>
+            <td>A structured day: short game and putting in the morning, lunch, full swing in the afternoon, then 6–9 holes to put it into practice. Ideal for groups, corporate bookings and gifts.</td>
+          </tr>
+          <tr>
+            <td><strong>Gift Vouchers</strong></td>
+            <td class="price">£50 / £89 / £399</td>
+            <td>Sold through November and December, redeemed in the new year. Cash now, coaching later.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <h4>On custom fitting</h4>
+        <p style="margin-bottom:0;">Keep it free — it's the strongest reason for a golfer to come and meet you, and it leads naturally into coaching. But we should attach a next step to every fitting ("Fitting, then your first lesson — £89"). And it's worth checking whether you earn commission on the clubs sold: if you do, free fitting is an investment; if you don't, it's two hours of skilled work given away. <strong>One question for you on Friday.</strong></p>
+      </div>
+    </section>
+
+    <!-- ══ 6. HOW IT ADDS UP ══ -->
+    <section>
+      <h2><span class="num">06 — How it adds up</span>A realistic first ninety days.</h2>
+      <p class="sub">Conservative estimates based on the size of a typical coaching book. The exact figures depend on how many past pupils you can reach — something only you know.</p>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="big">£800–1,200</div>
+          <div class="lbl">Three winter packages sold to existing pupils by the end of October</div>
+        </div>
+        <div class="kpi">
+          <div class="big">£400–1,000</div>
+          <div class="lbl">Gift vouchers sold through November and December</div>
+        </div>
+        <div class="kpi">
+          <div class="big">£105/mo</div>
+          <div class="lbl">Per member on the winter membership — recurring, not one-off</div>
+        </div>
+      </div>
+      <p>That's a realistic <strong>£1,500–£2,500 of winter income</strong> from people who already know your name, without acquiring a single new customer. Everything beyond that comes from the foundations we build around it.</p>
+    </section>
+
+    <!-- ══ 7. THE RESILIENCE STORY ══ -->
+    <section>
+      <h2><span class="num">07 — Your story</span>Powerful, and worth doing properly — but not first.</h2>
+      <p>Your story — five brain surgeries, rebuilding your golf swing from nothing, and now coaching at the top of the game — is genuinely remarkable. It is also <strong>yours</strong>, and we will not treat it as a marketing asset without your explicit direction.</p>
+      <p>Our recommendation is that this is a <strong>project for the new year, not for this week</strong> — for two reasons:</p>
+      <ul>
+        <li><strong>It works on a different clock.</strong> A first-person piece in a golf or mental-health publication builds your profile and can open speaking bookings. It does not produce Leeds golf pupils next month.</li>
+        <li><strong>It needs the shop open first.</strong> If someone reads your story and looks you up, they should find a live, professional website — not a holding page.</li>
+      </ul>
+
+      <p>We have, however, already done the groundwork so it's ready when you are. There are three natural audiences:</p>
+      <table>
+        <thead><tr><th style="width:32%">Where</th><th>What it looks like</th><th style="width:22%">What it earns</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Golf media</strong><br><span class="sub">Today's Golfer, National Club Golfer, Golfshake, Golf Monthly</span></td><td>You already write for three of these. A feature on how you rebuild a game — one clear fix, not twenty swing thoughts.</td><td>Enquiries within 1–3 months. The audience already buys coaching.</td></tr>
+          <tr><td><strong>Epilepsy &amp; neurological</strong><br><span class="sub">Epilepsy Action, Epilepsy Society, The Brain Charity, NR Times</span></td><td>A first-person recovery piece. Normally unpaid, and only on your terms — you set every detail that's included.</td><td>Profile and credibility, not direct bookings.</td></tr>
+          <tr><td><strong>Wellbeing &amp; men's health</strong><br><span class="sub">Happiful, Men's Health UK, CALM, Mind</span></td><td>An interview or contributed piece framed around performing under pressure.</td><td>Searchable proof for speaking buyers — typically 6–18 months.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <h4>The one that actually pays: speaking</h4>
+        <p>The story opens a genuine income line — but the product is a <strong>structured talk</strong>, not the biography. Twenty to thirty minutes, a practical framework, a clear outcome for the audience. Two versions: corporate resilience, and a golf-day dinner talk.</p>
+        <p style="margin-bottom:0;">Indicative UK entry-level fees: <strong>£300–£750</strong> for local clubs and societies, <strong>£750–£1,500</strong> for corporate golf and after-dinner work, rising to <strong>£1,500–£3,000</strong> once you have a filmed sample and repeat bookings. Start through the clubs and contacts you already have — not through speaker agencies.</p>
+      </div>
+
+      <h4>How we'd protect you</h4>
+      <ul>
+        <li><strong>Written boundaries before we pitch anything.</strong> What's included, what's off-limits, and your right to withdraw — agreed in advance, in writing.</li>
+        <li><strong>You approve every word.</strong> Nothing goes out that you haven't signed off, and no piece implies golf cured anything.</li>
+        <li><strong>We test small.</strong> One golf article, one health-platform piece. If neither produces leads nor speaker conversations, we stop — and you've lost nothing.</li>
+        <li><strong>We don't do it at all if you're not comfortable.</strong> Your credentials and the winter packages are the stronger commercial play. This is a bonus, not a requirement.</li>
+      </ul>
+      <p style="margin-bottom:0;">Done well, and in your words, this becomes a <strong>speaking and profile income line</strong> — a genuinely different business from coaching, and one that compounds over years.</p>
+    </section>
+
+    <!-- ══ 8. DECISIONS ══ -->
+    <section>
+      <h2><span class="num">08 — What we need from you</span>Five decisions, and we can build everything else.</h2>
+      <p class="sub">None of these take long. They are the difference between ideas and a plan being executed.</p>
+
+      <div class="decision">
+        <div class="dnum">Decision 01</div>
+        <h4>Give us access to repoint your domain</h4>
+        <p>Either ten minutes with your UK2 login, or put us in touch with your IT contact. This is the single highest-value action available — it turns your website back on and unblocks everything else. <em>We do the work; you just grant access.</em></p>
+        <div class="owner">Owner: <span>You (access) → Us (work)</span> · This week</div>
+      </div>
+
+      <div class="decision">
+        <div class="dnum">Decision 02</div>
+        <h4>Sign off your price list</h4>
+        <p>We'll bring a one-page printout. Tick or cross each price — including whether the online packages and fitting tiers are real. Until you do, we can't publish prices or sell a winter package. <em>Testimonials come off the site until you confirm permission.</em></p>
+        <div class="owner">Owner: <span>You</span> · In the meeting</div>
+      </div>
+
+      <div class="decision">
+        <div class="dnum">Decision 03</div>
+        <h4>Send one message to your existing pupils</h4>
+        <p>We write it, you approve it, you send it. Offering the Winter One Clear Fix to people who already know you. This is your fastest route to money and your first win — it should go out by Monday 29 September.</p>
+        <div class="owner">Owner: <span>We draft → You send</span> · By 29 September</div>
+      </div>
+
+      <div class="decision">
+        <div class="dnum">Decision 04</div>
+        <h4>Say yes to one filming session</h4>
+        <p>Ninety minutes, once. From that we produce three months of social content — captions, clips and posts — so your input is one session per quarter, not daily posting. If you'd prefer, we can schedule it for you.</p>
+        <div class="owner">Owner: <span>You film → We do the rest</span> · October</div>
+      </div>
+
+      <div class="decision">
+        <div class="dnum">Decision 05</div>
+        <h4>Answer the five content questions</h4>
+        <p>Testimonials, ambassador, prices, venue, facilities (and whether you have indoor space). Two minutes each. These are the last things standing between your website and going live.</p>
+        <div class="owner">Owner: <span>You</span> · This week</div>
+      </div>
+    </section>
+
+    <!-- ══ 9. ROADMAP ══ -->
+    <section>
+      <h2><span class="num">09 — The route forward</span>Simple, sequenced, and built for a busy coach.</h2>
+      <p>We've deliberately designed this so that your involvement is minimal. Your time is spent coaching — which is what you're paid for — and the rest is ours to carry.</p>
+
+      <div class="roadmap">
+        <div class="phase">
+          <div class="when">This week<small>Before Friday</small></div>
+          <div>
+            <h4>Open the shop</h4>
+            <p style="margin-bottom:0;">Website back on your domain. Unconfirmed prices hidden until you sign them off. Winter packages page built. Everything staged and ready for you to approve.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="when">Friday 26 Sep<small>The meeting</small></div>
+          <div>
+            <h4>Make the five decisions</h4>
+            <p style="margin-bottom:0;">Half an hour with a printed price list and a clear set of choices. You leave with the plan agreed, not with more ideas.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="when">29 Sep – 5 Oct<small>Week one</small></div>
+          <div>
+            <h4>First money in</h4>
+            <p style="margin-bottom:0;">Winter package offer goes to your existing pupils. First sales. This is the proof it works.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="when">October<small>Month two</small></div>
+          <div>
+            <h4>Build the rhythm</h4>
+            <p style="margin-bottom:0;">Packages and memberships live and selling. One filming session → three months of content. Emails, follow-ups and review requests all running on templates we've written.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="when">Nov – Dec<small>Month three</small></div>
+          <div>
+            <h4>Christmas, then the new year</h4>
+            <p style="margin-bottom:0;">Gift vouchers on sale. Corporate and group bookings. The resilience story prepared properly, for the new year, in your words.</p>
+          </div>
+        </div>
+      </div>
+
+      <h4>Your ongoing commitment: about thirty minutes a week</h4>
+      <ul>
+        <li><strong>Sunday (10 minutes)</strong> — write one social caption from a template we give you. It goes out three times that week.</li>
+        <li><strong>Wednesday (one minute)</strong> — reply to a text from Adam with your bookings for the week. One number.</li>
+        <li><strong>Everything else</strong> — ours. Drafting, building, scheduling, follow-ups, all of it.</li>
+      </ul>
+      <p style="margin-bottom:0;">That's the whole ask. If the plan needed more of your time than that, it wouldn't get done — and we've built it accordingly.</p>
+    </section>
+
+    <!-- ══ 10. CLOSE ══ -->
+    <section>
+      <h2><span class="num">10 — In one paragraph</span></h2>
+      <p style="font-size:19px; line-height:1.65;">You are a far better coach than your website suggests and your bank balance reflects. The fix isn't more followers or more ideas — it's throwing the switch on what's already built, putting four winter products in front of the people who already trust you, and making five quick decisions. Do that, and by Christmas you'll have winter income booked, a membership running, and a business that looks and feels like the professional you already are.</p>
+      <div class="quote" style="margin-top:32px;">"Your golf game is one clear fix away."<br><span style="font-size:16px; font-style:normal; color:var(--muted);">Time to apply that to the business, too.</span></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>J Whitaker Academy — Where We Are &amp; The Route Forward</strong>
+    Prepared for James Whitaker by Adam Box and Beatrice Box · 19 September 2026<br>
+    Figures are estimates based on the size of a typical coaching book and on current market rates for UK golf coaching. Your exact numbers depend on the reach of your existing pupil list.
+  </footer>
+
+</div>
+</body>
+</html>

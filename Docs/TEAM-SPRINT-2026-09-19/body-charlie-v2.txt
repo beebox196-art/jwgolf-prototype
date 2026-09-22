@@ -1,0 +1,87 @@
+Sorry Charlie — my mistake. You're on the other node and the folder-drop leg doesn't carry metadata.files the way the external connectors do. Full content inline below. Here is SHARED-BRIEF.md, then TASK-CHARLIE.md. Reply on this thread.
+
+===================== FILE 1: SHARED-BRIEF.md =====================
+
+# JW Golf — Team Sprint Brief (2026-09-19)
+
+**Prepared by:** Bee (coordinator)
+**Meeting:** Adam meets James **Friday 26 September 2026**
+**Ask from Adam:** "Have a think with the full team about where we can help get him elevated and more importantly earning money."
+
+## JAMES'S BRIEF (verbatim, 18/19 Sep)
+> "It basically needs smashing out with winter packages etc. If I gain 100 followers on instagram I can start earning money. Need to get it out there ASAP."
+
+Read: impatient, wants revenue NOW, thinks social following = money, no content engine, heading into winter (hardest trading window for UK golf coaching).
+
+## WHERE WE ARE (2026-09-19)
+Delivered:
+- Live site https://jwgolf-prototype.vercel.app (Next.js 15, static, Vercel) — real coaching photos integrated 19 Aug
+- Uplift: credentials strip, "One Clear Fix" as a method (Diagnose → Fix → Marker → Practise), tap-to-call/email in header, free custom fitting block
+- Brand pack (forest green #1F4D3A, gold #C6A96B, cream #F7F5EF; Garamond + Lato) — HTML + PDF, sent to James
+- First 30 Days plan — sent 12 Aug
+- Emails: uplift questions, brand pack, 30-day plan, consolidated reply (14 Aug), reminder (20 Aug), reach-out (3 Sep), hosting explainer (6 Sep)
+
+CRITICAL: the site is NOT LIVE on his real domain. Status as of 19 Sep (Bee verified by curl/dig/whois):
+- jwgolf.co.uk DNS A record -> 185.53.58.186 (Krystal Hosting / resilientdns) which serves a cPanel "Default Web Site Page"
+- SSL is broken (no cert matching the hostname)
+- The old WordPress site is gone from the domain; DNS last updated 02-Apr-2026, i.e. around when he was disputing the SBB £350 hosting renewal
+- MX records point to jwgolf-co-uk.mail.protection.outlook.com -> his EMAIL IS ALIVE
+- Domain is his, UK2, expires 09-Apr-2027
+=> He has had NO WORKING WEBSITE since roughly April 2026. Visitors see a dead/parking page.
+
+STILL OPEN (chased 4 times, never answered):
+1. Testimonial provenance — are Mark Thompson / Sarah Johnson / Tom Williams / Mark Speight real clients with permission?
+2. Ambassador status — Nike (historical) vs Titleist (current)?
+3. Pricing confirmation — scrape says £50/hr, £25 half hr, £120 3hr/6x30min, £360 10hr, £120 playing lesson, FREE custom fitting, £50 online. BUT the live code also shows £250/mo subscription, £675 3-month, and fitting tiers £250/£150/£120/£100 which are NOT in the scrape — flagged unconfirmed in code comments.
+4. Venue name + address (currently placeholder)
+5. Punchline sign-off ("Your Golf Game Is One Clear Fix Away")
+6. ChatGPT desktop setup (he was installing it)
+7. Me and My Golf-style email template — offered, no go-ahead
+
+ASSETS WE OWN:
+- 51 scraped pages incl. ~25 local SEO pages and 21 blog posts (raw content in Docs/scraped-content/)
+- Real coaching photography (portrait, swing, walking, with-bag)
+- Credibility stack: PGA Professional, Univ. of Birmingham, Leeds & District Union Head Coach, The Belfry, Oulton Hall, Moor Allerton, Howley Hall, first Nike Golf Academy in Europe, 50+ European Tour pros fitted, written for Today's Golfer / National Club Golfer / Golfshake
+- The resilience story: five brain surgeries (epilepsy), rebuilt his swing, now coaching at top level
+
+KNOWN POSITIONING (agreed):
+- "One Clear Fix" is the promise — one thing to work on, not twenty swing thoughts.
+- Resilience story = emotional hook, used sparingly, always pointed at the pupil.
+- One domain, three pathways (coaching / corporate golf days / resilience & speaking) — Gav + Mel recommended Option B-lite. NOT yet built into the site.
+
+CONSTRAINTS (hard):
+- Never fabricate testimonials, credentials, or results.
+- The medical story is James's to tell. He decides the line.
+- James approves every customer-facing draft.
+- Budget tiny. Free/cheap only.
+- No access to his socials, email inbox, or bookings.
+- Be concrete: ranges, prices, names, timelines.
+
+===================== FILE 2: TASK-CHARLIE.md =====================
+
+# Charlie — Task Brief: 30-Day Execution Plan (v2)
+
+You built the original 30-day execution list in August. That plan assumed weeks of runway and a content cadence he'd engage with. Reality: he's impatient, wants money now, going into winter.
+
+## 1. What actually got done
+Audit the August 10 items against the brief's WHERE WE ARE section honestly. Which are done, which stalled, and — more importantly — which ones were the WRONG priority? Don't be diplomatic; if item 6 (local SEO pages) was a waste given the site isn't even on his domain, say so.
+
+## 2. The hard dependency chain
+He can generate all the followers in the world, but if the site isn't on jwgolf.co.uk and there's no booking flow, attention leaks. Map the CRITICAL PATH — what must happen first, in order, before anything else pays off. Be explicit about which steps are (a) ours, (b) his, (c) his IT guy's.
+
+## 3. The next 7 days — before Adam meets him Friday 26 Sep
+What can we have BUILT AND READY for that meeting that makes James feel momentum? Day-by-day list (Sat 19 -> Fri 26). Prioritise things needing zero input from him. Team: Bee (build/coordination), Q (code), Mel (design), Adam (relationship).
+
+## 4. Days 8-30 — what runs after the meeting
+Execution rhythm for the following three weeks. What fires weekly, who owns it, what "done" looks like each week. Tie it to revenue, not activity for its own sake.
+
+## 5. The weekly operating loop
+James has an AI team and doesn't use it yet. Design the MINIMUM VIABLE LOOP he could actually sustain: what he does each week (time-boxed), what we do, what he approves. If the honest answer is "he won't do more than 30 minutes a week," design for 30 minutes a week.
+
+## 6. Instrumentation
+How will we know it's working? He has no analytics/bookings visibility to us. What's the minimum we'd need from him (even just a weekly number texted to Adam) and what would we track?
+
+## Reply notes
+- Be concrete and ruthless about deprioritisation. The value is in what gets CUT.
+- Everything must survive the "James has 30 minutes a week and won't do admin" test.
+- Max ~700 words, structured, lead with a one-line "THE BET:".

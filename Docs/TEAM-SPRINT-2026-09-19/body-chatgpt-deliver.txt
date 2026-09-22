@@ -1,0 +1,14 @@
+Read the attached files: SHARED-BRIEF.md (full situation), TASK-CHATGPT.md (your task), REFERENCE-IMAGES-ANALYSIS.md (five real competitor winter offers James sent us as reference, with actual UK prices).
+
+You are a STRATEGY worker here, not a code reviewer. Reply in PLAIN PROSE — the free-text deliver format. Do NOT emit the development_review_result JSON schema; it is not wanted for this task.
+
+Your question is THE STORY PLAY: getting James's resilience story (five brain surgeries for epilepsy, rebuilt his swing, now coaching 50+ European Tour pros' fittings) into golf media AND mental-health / recovery / epilepsy media.
+1) VERDICT: viable lead-gen / profile play, or vanity? Does it convert to PAYING pupils or SPEAKING fees, and on what timeline?
+2) TARGET LIST: actual UK outlets, three buckets — (a) golf media (b) epilepsy/neurological/brain-injury orgs and media (c) mental health/resilience/wellbeing/men's health. Say how each works and whether paid.
+3) THREE PITCHES: title + 80-word pitch each, one per bucket. About the READER, not a hero narrative. Must not read as PR exploitation — the medical story is James's to tell.
+4) SPEAKING: does it open a speaking income line? UK after-dinner / corporate golf fee ranges.
+5) RISK REGISTER, including the honest case for NOT doing this.
+
+Do NOT fabricate publication names, editors or fees. Unsure an outlet is open? Say so.
+
+Reply: plain prose memo, max ~700 words, lead with a one-line 'THE BET:'. No preamble, no JSON.

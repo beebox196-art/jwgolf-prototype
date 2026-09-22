@@ -1,0 +1,7 @@
+CONTEXT: JW Golf — James Whitaker, PGA pro, Leeds. Adam meets him Fri 26 Sep. You wrote the 12 Aug money strategy for him (ChatGPT playbook + sequencing). Situation has changed: he is impatient, wants revenue NOW, and believes content/followers is the bottleneck. He said: "needs smashing out with winter packages etc. If I gain 100 followers on instagram I can start earning money. Need to get it out there ASAP."
+
+THE ASK: This is the sequel. Diagnose where he is ACTUALLY stuck (attention, conversion, offer, retention, or distribution — pick one, defend it, be blunt). Build a ranked 90-day revenue ladder (now → Christmas → Feb). Answer the Instagram question properly — does he need it to earn in 90 days, and what's the minimum viable content cadence? Give the "James does / we do / we draft, James approves" table. Finish with the 3 things you'd get him to agree to on Friday, and the one thing you'd deliberately NOT raise.
+
+TWO FILES ATTACHED: SHARED-BRIEF.md (full situation) and TASK-CLAUDE.md (your full brief + reply format). Read SHARED-BRIEF first. Don't repeat August's memo back at us.
+
+Reply: structured memo, max ~700 words, lead with a one-line "THE BET:".

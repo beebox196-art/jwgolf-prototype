@@ -117,6 +117,8 @@ Strategy memos saved: `Docs/UPLIFT-STRATEGY-CLAUDE-2026-08-12.md`, `Docs/CHATGPT
 ---
 
 ## Activity Log
+- **2026-09-22T11:45:00** - 💥 JAMES WENT LIVE EARLY — his own winter offer posted. Email reply (id 2902, 21 Sep 17:51Z): "Awesome I'll get this all sorted tomorrow" (DNS) + "Emails I want to get sorted with ChatGTP so it can run better" + **just posted online**: **"My Golf 360 Winter Programme" — £360** (8 hrs coaching, TrackMan testing, structured practice plans, CoachNow support; Driver/Irons/Short Game/Putting; Oulton Hall) — DM "WINTER". Attached poster: **JW Whitaker Golf 360** branding, IG handle **@jwhitaker_golf**, footer lists dead URL www.jwgolf.co.uk. Image filed `Docs/Images/James-Winter-Post-2026-09-21.jpeg`. **⚠️ Pricing divergence:** his live £360 vs our modelled £399/£395/£429 — he's already chosen a number; work to his. **⚠️ DNS still not repointed** (dig → 185.53.58.186, 22 Sep 11:40). **New ask: ChatGPT email drafting setup** (he wants ChatGPT to help run his comms).
+- **2026-09-06T15:07:00** - Hosting explainer email sent to James (signed Bee, draft 2502): how hosting works + next steps — site on Vercel (temporary preview jwgolf-prototype.vercel.app), real domain jwgolf.co.uk still on old WordPress/UK2, two publish options (Vercel recommended / Cloudflare), ~10-min DNS job, UK2 renewal Apr 2027, offered to talk his IT guy through exact DNS records or jump on a call. Triggered by James's IT guy's question (hosting setup).
 - **2026-09-03T17:28:00** - Reach-out email sent to James (signed Bee): website updates (gold brand alignment, hero/button polish, name spelling fix, Mark Speight testimonial) + chased 7 outstanding items (testimonial provenance, ambassador status, venue, pricing, punchline, ChatGPT setup, email template)
 - **2026-09-03T16:00:00** - Team fix deployed: heading reveal + gold gradient paint-through (Q implementation, Kieran-reviewed PASS). Live verified: gold headings visible, white headings stay white
 - **2026-08-20T09:30:00** - Reminder email sent to James (signed Bee): 3 open items + Me and My Golf email offer. Comms moved Telegram → BeeChat (Bee = key player)
@@ -136,3 +138,37 @@ Strategy memos saved: `Docs/UPLIFT-STRATEGY-CLAUDE-2026-08-12.md`, `Docs/CHATGPT
 - **2026-08-12T18:29:00** - Claude uplift strategy memo saved `4f467c5`
 - **2026-08-12T17:00:00** - James met Adam; project re-engaged
 - **2026-05-30T22:14:00** - James back in touch (prior re-engagement)
+
+---
+
+## 2026-09-19 — TEAM SPRINT (winter packages + revenue) — pre-Friday briefing
+**Trigger:** Adam meets James Fri 26 Sep. James: *"needs smashing out with winter packages etc. If I gain 100 followers on instagram I can start earning money. Need to get it out there ASAP."* Adam asked the full team where we can elevate + get him earning.
+**Full pack:** `Docs/TEAM-SPRINT-2026-09-19/` — SHARED-BRIEF, TASK-{GROK,CLAUDE,CHATGPT,CHARLIE}, BEE-OWN-READ, REFERENCE-IMAGES-ANALYSIS, CRITICAL-FINDING-DOMAIN-DEAD, TEAM-SYNTHESIS.
+
+### 🚨 CRITICAL FINDING — jwgolf.co.uk serves NO WEBSITE
+Verified 2026-09-19 (curl/dig/ipinfo/Nominet whois): A record → `185.53.58.186` (Krystal/resilientdns) = cPanel **"Default Web Site Page"**; SSL mismatch; old WordPress gone from domain. DNS last updated **02-Apr-2026** (during the SBB hosting dispute). **Email FINE** (MX → Microsoft 365). **Domain SAFE** (his, UK2, expires 09-Apr-2027). We hold all 51 scraped pages, so nothing lost. → he has had no working website since ~April 2026.
+
+### Team output (AgentDrop)
+- **Grok** — market research: competitor price benchmarks, 100-followers = category error, ranked fastest-£ paths, 3 SKUs. (Web tool unavailable in its profile; priced off the 5 reference images.)
+- **Claude** — money strategy: bottleneck = CONVERSION; 90-day revenue ladder; Instagram = proof not reach; Friday's 3 asks.
+- **Charlie** — v2 execution plan: critical path, 7-day build, 30-min/week loop, instrumentation.
+- **ChatGPT** — **BLOCKED**: connector bound in review mode, only emits `development_review_result` JSON. Cannot do strategy. Operator rebind needed. Story-play question therefore unanswered.
+
+### Reference images (James, 19 Sep) — 5 competitor offers
+Kenyon/benmasonputting (6-mo putting) · Three Keys **£105/mo** · Ash Jones **£269/£499** · Ben McKaigg **£399/£475/£549** · Chris Hanson full-day **£399**. Full transcription + pattern analysis in `REFERENCE-IMAGES-ANALYSIS.md`.
+**⚠️ Alex Elliott** — James named him as THE model to copy; none of the 5 images are him. **Handle needed** before any content plan.
+
+### Consensus recommendation
+Bottleneck = distribution + offer, NOT audience. Proposed winter line: One Clear Fix £89 · Winter One Clear Fix **£399/8hrs** ⭐ · Winter Membership £105/mo · Full-Day Experience £399 · gift vouchers. He is **under-packaged, not under-rated**. Story play = **do NOT raise Friday** (all agents agreed; bank for Nov/Q1). Friday = (1) repoint domain (2) signed price list, testimonials off (3) Winter Block sent Mon 29 Sep.
+
+### Process fix (logged to corrections.md)
+First send broke the AgentDrop convention — inlined detail + out-of-root `metadata.files`. Correct: instruction `.md` files + short body, staged under the connector read_root (`AgentDrop/briefs/<task>/`, mirrored to `~/Desktop/AgentDrop-Briefs/<task>/`). Helper's new `validateAttachmentPaths` pre-flight now fails these loudly.
+
+**Status:** synthesis delivered to Adam via iMessage (D7BD6445). Awaiting: Alex Elliott handle, indoor/TrackMan yes-no, pupil-list size, current IG count, + the 7 long-standing items.
+
+### 2026-09-19 (11:10) — ChatGPT unblocked + client HTML report built
+- **ChatGPT unblocked (was never broken):** `read` profile forces the code-review JSON schema; **`deliver` returns free text**. Sent with `AGENTDROP_ACCESS_PROFILE=deliver` → 6,132-byte story-play memo. Full: `Docs/TEAM-SPRINT-2026-09-19/CHATGPT-STORY-PLAY-MEMO.md`.
+- **ChatGPT story-play verdict:** viable but SECONDARY to winter sales. Golf coverage → enquiries 1–3mo; health/resilience media → speaker-buyer proof 6–18mo, not Leeds pupils. Real UK targets named (Today's Golfer/NCG/Golfshake — **he already writes for all three**; Epilepsy Action/Society, The Brain Charity, NR Times; Happiful, Men's Health UK, CALM, Mind). 3 reader-focused pitches drafted. **Speaking = the real money:** £300–750 local · £750–1,500 corporate/after-dinner · £1,500–3,000 with a reel + repeats.
+- **CLIENT REPORT BUILT (Adam's ask):** `Docs/REPORT-2026-09-19/whitaker-golf-route-forward.html` + `.pdf` (15pp). Brand house-style (forest/gold/cream, Garamond+Lato), written for James in plain English. 10 sections: headline finding → what's been delivered → why it stalled → Instagram ranked-truth table → 4 winter products (priced vs his own competitor screenshots) → £1,500–2,500 winter income projection → the story play (with speaking fees + protection framework) → **5 decisions required (owner + deadline each)** → dated roadmap + 30-min/week loop → close. QA'd via WeasyPrint render + vision review (1 copy fix applied). Delivered to Adam via iMessage with PDF attached.
+- **Attribution note:** report signed "Adam Box & Beatrice Box" (not "the AI team") — professionalism judgement for a client doc; reversible on Adam's call.
+- **Team now complete:** Grok + Claude + Charlie + ChatGPT all delivered. Synthesis updated (`TEAM-SYNTHESIS.md` §10 corrected).

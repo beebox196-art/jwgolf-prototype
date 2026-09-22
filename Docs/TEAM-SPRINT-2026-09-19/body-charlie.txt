@@ -1,0 +1,7 @@
+CONTEXT: JW Golf — James Whitaker, PGA pro, Leeds. Adam meets him Fri 26 Sep. You built the original 30-day execution list in August. That plan assumed weeks of runway and a content cadence he'd engage with. Reality: he's impatient, wants money now, going into winter. He said: "needs smashing out with winter packages etc. If I gain 100 followers on instagram I can start earning money. Need to get it out there ASAP."
+
+THE ASK: Rewrite the execution list for the actual situation. (1) Audit the August 10 items against what actually got done — and say which ones were the WRONG priority. (2) Map the hard dependency chain / critical path (note: the site is built but jwgolf.co.uk still points at the old WordPress site — his customers can't see it). (3) Day-by-day plan for Sat 19 → Fri 26 (what we build with zero input from him). (4) Days 8-30 weekly rhythm tied to revenue, not activity. (5) Design the minimum viable weekly loop for a man with 30 minutes a week. (6) Instrumentation — how we'd know it's working.
+
+TWO FILES ATTACHED: SHARED-BRIEF.md (full situation) and TASK-CHARLIE.md (your full brief + reply format). Read SHARED-BRIEF first.
+
+Reply: structured memo, max ~700 words, lead with a one-line "THE BET:". Be ruthless about what gets CUT.

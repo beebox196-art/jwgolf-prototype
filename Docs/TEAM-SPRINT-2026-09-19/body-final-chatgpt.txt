@@ -1,0 +1,5 @@
+Read the attached files (both are attached to this message): SHARED-BRIEF.md (full situation) and TASK-CHATGPT.md (your task). Also attached: REFERENCE-IMAGES-ANALYSIS.md — four real competitor winter offers James sent as reference, with actual UK prices.
+
+You are ChatGPT acting as a STRATEGY worker for this task, not a code reviewer. The deliverable is a written memo, not a JSON review result. Do not reply with the development_review_result schema.
+
+Reply with a plain structured memo: max ~700 words, lead with a one-line 'THE BET:', headings matching the numbered sections in TASK-CHATGPT.md. No preamble, no flattery. Do not fabricate publication names, editors or fees.

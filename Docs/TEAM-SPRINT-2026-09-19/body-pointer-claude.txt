@@ -1,0 +1,6 @@
+Instruction file to read (read it in full before answering):
+/Users/openclaw/Desktop/AgentDrop-Briefs/jwgolf-sprint-20260919/SHARED-BRIEF.md
+then your task file:
+/Users/openclaw/Desktop/AgentDrop-Briefs/jwgolf-sprint-20260919/TASK-CLAUDE.md
+
+Reply with a plain structured memo: max ~700 words, lead with a one-line 'THE BET:', headings matching the numbered sections in TASK-CLAUDE.md. No preamble, no flattery.

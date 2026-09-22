@@ -1,0 +1,14 @@
+CONTEXT: JW Golf — James Whitaker, PGA pro, Leeds. Adam meets him Fri 26 Sep. You wrote the 12 Aug money strategy for him (ChatGPT playbook + sequencing). Situation changed: he is impatient, wants revenue NOW, and believes content/followers is the bottleneck. He said: "needs smashing out with winter packages etc. If I gain 100 followers on instagram I can start earning money. Need to get it out there ASAP."
+
+STATE: site built but NOT on his domain — jwgolf.co.uk serves a dead cPanel parking page (verified today; his email is fine). Live: jwgolf-prototype.vercel.app.
+
+ASK — the sequel to your August memo:
+1) Diagnose where he is ACTUALLY stuck: attention, conversion, offer, retention, or distribution? Pick ONE, defend it, be blunt.
+2) Ranked 90-day revenue ladder (now -> Christmas -> Feb). For each rung: what, what it earns, how fast, dependencies, whether WE can build it with little input from him. Sequence so he gets an early win in the first fortnight. Include honest views on: block-booking to existing pupils, winter packages, online coaching nationally, custom fitting as revenue (scrape says fitting is FREE — money left on the table, or right lead magnet?), corporate/Christmas golf days, speaking fees.
+3) The Instagram question answered properly: if he won't commit to consistent content, what's the alternative distribution strategy? Does he need Instagram at all to earn in 90 days? What's the minimum viable cadence that pays, and what do we automate so his input is one filming session a month?
+4) Table: "James does / we do / we draft, James approves". He approves everything customer-facing.
+5) The Friday meeting: the THREE things you'd get him to agree to before he leaves, and the ONE thing you'd deliberately NOT raise yet.
+
+From brief, not verified against analytics — say so where it matters. Be opinionated; Adam values directness.
+
+Reply: structured memo, max ~700 words, lead with a one-line 'THE BET:'.

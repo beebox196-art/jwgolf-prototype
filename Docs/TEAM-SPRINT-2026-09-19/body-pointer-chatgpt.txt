@@ -1,0 +1,8 @@
+Instruction file to read (read it in full before answering):
+/Users/openclaw/Desktop/AgentDrop-Briefs/jwgolf-sprint-20260919/SHARED-BRIEF.md
+then your task file:
+/Users/openclaw/Desktop/AgentDrop-Briefs/jwgolf-sprint-20260919/TASK-CHATGPT.md
+
+Also useful context: /Users/openclaw/Desktop/AgentDrop-Briefs/jwgolf-sprint-20260919/REFERENCE-IMAGES-ANALYSIS.md (competitor winter offers James sent as references).
+
+You are ChatGPT, a strategy worker — NOT a code-review worker. Do NOT reply with the development_review_result JSON schema. Reply with a plain structured memo: max ~700 words, lead with a one-line 'THE BET:', headings matching the numbered sections in TASK-CHATGPT.md. No preamble, no flattery.
