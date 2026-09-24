@@ -259,12 +259,60 @@ export default function ContactPage() {
           <div className="section-header mb-12 text-center">
             <h2 className="section-title text-white font-playfair">Free Video Assessment</h2>
             <p className="section-subtitle font-inter">
-              Upload your swing video. Get ONE clear fix to work on. 48-hour turnaround.
+              Send your swing video by WhatsApp. Get ONE clear fix to work on. 48-hour turnaround.
             </p>
           </div>
 
+          {/* Two ways to send your video */}
+          <ScrollReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+              <CrystalCard variant="gold" className="p-8 text-center" hover="glow">
+                <div className="w-16 h-16 mx-auto bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mb-5">💬</div>
+                <h3 className="text-2xl font-playfair font-bold text-white mb-3">Send by WhatsApp</h3>
+                <p className="text-gray-400 mb-6 font-inter">
+                  Record your swing on your phone and send it straight to me. The quickest way — no forms.
+                </p>
+                <a
+                  href="https://wa.me/447810647976?text=Hi%20James%2C%20I%27d%20like%20a%20free%20swing%20assessment"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter"
+                >
+                  💬 Message on WhatsApp
+                </a>
+                <p className="text-xs text-gray-600 mt-4 font-inter">
+                  Or call/text <a href="tel:07810647976" className="text-accent hover:underline">07810 647976</a>
+                </p>
+              </CrystalCard>
+
+              <CrystalCard className="p-8 text-center" hover="glow">
+                <div className="w-16 h-16 mx-auto bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mb-5">📧</div>
+                <h3 className="text-2xl font-playfair font-bold text-white mb-3">Send by Email</h3>
+                <p className="text-gray-400 mb-6 font-inter">
+                  Prefer email? Attach your video and any notes, and I&apos;ll reply within 48 hours.
+                </p>
+                <a
+                  href="mailto:james@jwgolf.co.uk?subject=Free%20Swing%20Assessment&body=Hi%20James%2C%0A%0AHere%27s%20my%20swing%20video%20for%20a%20free%20assessment.%0A%0AWhat%20I%27d%20like%20help%20with%3A%20"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-inter"
+                >
+                  📧 Email james@jwgolf.co.uk
+                </a>
+                <p className="text-xs text-gray-600 mt-4 font-inter">
+                  Large files? Use the video link from your phone&apos;s share menu.
+                </p>
+              </CrystalCard>
+            </div>
+          </ScrollReveal>
+
+          {/* Detailed enquiry form — optional, for those who want to give more context */}
           <ScrollReveal>
             <CrystalCard className="p-8" hover="glow">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-playfair font-bold text-white mb-2">Prefer to tell me more first?</h3>
+                <p className="text-gray-400 font-inter">
+                  Send your details and I&apos;ll come back to you to arrange the video.
+                </p>
+              </div>
               <form>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
@@ -316,15 +364,6 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mb-6">
-                  <label className="form-label">Upload Swing Video</label>
-                  <div className="border-2 border-dashed border-white/[0.10] rounded-lg p-8 text-center hover:border-accent/40 transition-colors cursor-pointer">
-                    <div className="text-5xl mb-4">🎥</div>
-                    <p className="text-white font-medium font-playfair">Click or drag video to upload</p>
-                    <p className="text-sm text-gray-600 mt-2 font-inter">MP4, MOV, or M4V (max 50MB)</p>
-                  </div>
-                </div>
-
-                <div className="mb-6">
                   <label className="form-label">What would you like help with?</label>
                   <select className="form-input">
                     <option value="">Select what you need help with</option>
@@ -351,7 +390,7 @@ export default function ContactPage() {
                 </GoldButton>
 
                 <p className="text-center text-sm text-gray-500 mt-4 font-inter">
-                  I&apos;ll analyze your swing and send you a personalized video within 48 hours.
+                  I&apos;ll reply within 48 hours with your One Clear Fix.
                 </p>
               </form>
             </CrystalCard>
@@ -603,7 +642,7 @@ export default function ContactPage() {
               { q: "Do you offer trial lessons?", a: "Yes! I offer single sessions for anyone who wants to try my coaching before committing to a package. Many golfers use this as a swing assessment and come back for more." },
               { q: "What's the best way to contact you?", a: "You can email me at james@jwgolf.co.uk or call/text at 07810 647976. I'm usually available during weekday evenings and weekends for coaching sessions." },
               { q: "Is online coaching as effective as in-person?", a: "Absolutely. My online coaching uses the same One Clear Fix Method as in-person sessions. The key difference is delivery — online coaching gives you video analysis and personalized feedback without requiring you to travel." },
-              { q: "What happens after I book?", a: "After booking, I'll send you a confirmation email with details about your session. For in-person lessons, I'll provide facility directions. For online coaching, I'll share upload instructions. For fittings, I'll ask about your current equipment." },
+              { q: "What happens after I book?", a: "After booking, I'll send you a confirmation email with details about your session. For in-person lessons, I'll provide facility directions. For online coaching, I'll let you know exactly how to send your swing video. For fittings, I'll ask about your current equipment." },
               { q: "Where are you located?", a: "I'm based in Leeds, Yorkshire. My private coaching facility has both indoor and outdoor hitting areas, Trackman, high-speed cameras, and all the technology for comprehensive swing analysis." },
               { q: "Can you travel for lessons?", a: "Yes! I offer travel services for groups, clubs, and special events. Please contact me for availability and pricing for travel lessons." },
             ].map((faq, i) => (

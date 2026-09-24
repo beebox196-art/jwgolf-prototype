@@ -301,7 +301,7 @@ export default function LessonsPage() {
 
                 <div className="space-y-4 mb-8">
                   {[
-                    { num: "1", title: "Upload Your Swing", desc: "Record your swing from any angle (phone works great)" },
+                    { num: "1", title: "Send Your Swing", desc: "Record on your phone and send by WhatsApp, or email if you prefer" },
                     { num: "2", title: "Detailed Analysis", desc: "I analyze your swing and identify one clear fix" },
                     { num: "3", title: "Personal Video Feedback", desc: "I record a custom video explaining your one fix" },
                     { num: "4", title: "Practice Plan", desc: "Drills and exercises to make the fix stick" },

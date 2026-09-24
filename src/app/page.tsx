@@ -340,7 +340,8 @@ export default function Home() {
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <p className="text-xl text-white/80 max-w-2xl mx-auto mb-10 font-inter">
-              Upload your swing video. I&apos;ll give you ONE clear fix to work on. No commitment, just value.
+              Send your swing video by WhatsApp and I&apos;ll give you ONE clear fix to work on.
+              No commitment, just value.
               <br />
               Used by golfers from 50+ European Tour pros to absolute beginners.
             </p>
@@ -348,37 +349,29 @@ export default function Home() {
 
           <ScrollReveal delay={200}>
             <div className="max-w-xl mx-auto">
-              <CrystalCard className="p-8">
-                <form className="space-y-4">
-                  <div>
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      className="w-full px-6 py-4 bg-surface border border-white/[0.08] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-300"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="email"
-                      placeholder="Your Email"
-                      className="w-full px-6 py-4 bg-surface border border-white/[0.08] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-300"
-                    />
-                  </div>
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <GoldButton variant="primary" size="md" className="flex-1 bg-white text-accent hover:bg-gray-100">
-                      Upload Swing Video
-                    </GoldButton>
-                    <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="flex-1">
-                      <GoldButton variant="secondary" size="md" className="w-full border-white/30 text-white hover:bg-white/10 hover:border-white/50">
-                        Book a Call
-                      </GoldButton>
-                    </a>
-                  </div>
-                </form>
+              <CrystalCard className="p-8 text-center">
+                <div className="w-16 h-16 mx-auto bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mb-5">
+                  💬
+                </div>
+                <h3 className="text-2xl font-playfair font-bold text-white mb-3">Send Your Swing on WhatsApp</h3>
+                <p className="text-gray-400 mb-6 font-inter">
+                  Record on your phone, send it across. The fastest way to your free assessment.
+                </p>
+                <a
+                  href="https://wa.me/447810647976?text=Hi%20James%2C%20I%27d%20like%20a%20free%20swing%20assessment"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter w-full sm:w-auto"
+                >
+                  💬 Message on WhatsApp
+                </a>
                 <p className="text-sm text-gray-400 mt-4 font-inter">
-                  I&apos;ll get back to you within 24 hours with your free assessment.
+                  Or email <a href="mailto:james@jwgolf.co.uk?subject=Free%20Swing%20Assessment" className="text-accent hover:underline">james@jwgolf.co.uk</a> with your video
                 </p>
               </CrystalCard>
+              <p className="text-center text-sm text-gray-400 mt-4 font-inter">
+                I&apos;ll get back to you within 48 hours with your free assessment.
+              </p>
             </div>
           </ScrollReveal>
         </div>
