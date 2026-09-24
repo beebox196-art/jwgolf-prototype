@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
-import Image from "next/image";
 import { ReactNode } from "react";
 
 const inter = Inter({
@@ -38,15 +37,21 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <nav className="sticky top-0 z-50 backdrop-blur-xl bg-black/70 border-b border-white/[0.06]">
           <div className="section-container">
             <div className="flex items-center justify-between py-4 md:py-5">
-              <Link href="/" className="flex items-center gap-3">
-                <Image
-                  src="/images/logo.gif"
-                  alt="James Whitaker Golf Logo"
-                  width={120}
-                  height={40}
-                  className="h-10 md:h-12 object-contain"
-                  unoptimized
-                />
+              <Link href="/" className="flex items-center gap-3 group">
+                {/* Typographic wordmark — replaces the boxed raster logo (dark-green box clashed with the black header).
+                    Matches the brand-pack lockup: script-feel serif name over spaced gold GOLF wordmark. */}
+                <span className="flex flex-col leading-none">
+                  <span className="font-playfair font-bold text-xl md:text-2xl text-white tracking-tight group-hover:text-accent-light transition-colors">
+                    James Whitaker
+                  </span>
+                  <span className="flex items-center gap-2 mt-1">
+                    <span className="h-[1px] w-4 bg-accent/60" />
+                    <span className="text-[0.6rem] md:text-xs tracking-[0.35em] uppercase text-accent font-inter">
+                      Golf
+                    </span>
+                    <span className="h-[1px] w-4 bg-accent/60" />
+                  </span>
+                </span>
               </Link>
 
               <div className="hidden md:flex items-center gap-8">

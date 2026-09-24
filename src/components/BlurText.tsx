@@ -31,6 +31,12 @@ interface BlurTextProps {
  *
  *   The per-letter stagger uses `animation-delay` so each letter
  *   focuses in sequentially.
+ *
+ * Wrapping model: characters are grouped into words, and each word is
+ * wrapped in an `inline-block` unit. This lets the headline wrap at
+ * word boundaries on narrow screens (previously it wrapped mid-word,
+ * stranding single letters). The reveal order is preserved because the
+ * character index is carried across the whole string.
  */
 export default function BlurText({
   text,
@@ -38,22 +44,38 @@ export default function BlurText({
   delay = 200,
   className = "",
 }: BlurTextProps) {
-  const chars = text.split("");
+  const words = text.split(" ");
+  let charIndex = 0;
 
   return (
     <span className={`inline-block ${className}`}>
-      {chars.map((char, index) => {
-        const isSpace = char === " ";
+      {words.map((word, wordIdx) => {
+        const letters = word.split("");
+        const startIndex = charIndex;
+        charIndex += word.length + 1; // +1 for the space that follows this word
         return (
-          <span
-            key={index}
-            className="blur-text-char"
-            style={{
-              animationDelay: `${delay + index * speed}ms`,
-              minWidth: isSpace ? "0.3em" : undefined,
-            }}
-          >
-            {isSpace ? "\u00A0" : char}
+          <span key={wordIdx} className="inline-block whitespace-nowrap">
+            {letters.map((char, i) => (
+              <span
+                key={i}
+                className="blur-text-char"
+                style={{ animationDelay: `${delay + (startIndex + i) * speed}ms` }}
+              >
+                {char}
+              </span>
+            ))}
+            {wordIdx < words.length - 1 ? (
+              <span
+                className="blur-text-char"
+                style={{
+                  animationDelay: `${delay + (startIndex + letters.length) * speed}ms`,
+                  display: "inline-block",
+                  width: "0.3em",
+                }}
+              >
+                {"\u00A0"}
+              </span>
+            ) : null}
           </span>
         );
       })}

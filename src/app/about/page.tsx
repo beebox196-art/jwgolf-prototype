@@ -301,68 +301,68 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <ScrollReveal>
-              <CrystalCard className="p-6" hover="glow">
-                <div className="text-4xl mb-4">🏆</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-white">Titleist Ambassador</h3>
-                <p className="text-sm text-gray-500 mb-2 font-inter">
+            <ScrollReveal className="h-full">
+              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">01</span>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Titleist Ambassador</h3>
+                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Equipment expert and fitting specialist for one of golf&apos;s most prestigious brands.
                 </p>
-                <p className="text-xs text-gray-600 font-inter">✔ Trust fitter for 50+ European Tour pros</p>
+                <p className="text-sm text-accent mt-auto font-inter">Trust fitter for 50+ European Tour pros</p>
               </CrystalCard>
             </ScrollReveal>
 
-            <ScrollReveal delay={100}>
-              <CrystalCard className="p-6" hover="glow">
-                <div className="text-4xl mb-4">🎓</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-white">PGA Professional</h3>
-                <p className="text-sm text-gray-500 mb-2 font-inter">
+            <ScrollReveal delay={100} className="h-full">
+              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">02</span>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">PGA Professional</h3>
+                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Certified by the Professional Golfers&apos; Association, University of Birmingham graduate.
                 </p>
-                <p className="text-xs text-gray-600 font-inter">✔ Taught at The Belfry, Oulton Hall</p>
+                <p className="text-sm text-accent mt-auto font-inter">Taught at The Belfry, Oulton Hall</p>
               </CrystalCard>
             </ScrollReveal>
 
-            <ScrollReveal delay={200}>
-              <CrystalCard className="p-6" hover="glow">
-                <div className="text-4xl mb-4">🏌️</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-white">Leeds &amp; District Union Head Coach</h3>
-                <p className="text-sm text-gray-500 mb-2 font-inter">
+            <ScrollReveal delay={200} className="h-full">
+              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">03</span>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Leeds &amp; District Union Head Coach</h3>
+                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Appointed head coach for the Leeds &amp; District Union, training the next generation of golfers.
                 </p>
-                <p className="text-xs text-gray-600 font-inter">✔ Former Head Pro at Moor Allerton &amp; Howley Hall</p>
+                <p className="text-sm text-accent mt-auto font-inter">Former Head Pro at Moor Allerton &amp; Howley Hall</p>
               </CrystalCard>
             </ScrollReveal>
 
-            <ScrollReveal delay={100}>
-              <CrystalCard className="p-6" hover="glow">
-                <div className="text-4xl mb-4">✈️</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-white">50+ European Tour Pros Fitted</h3>
-                <p className="text-sm text-gray-500 mb-2 font-inter">
+            <ScrollReveal delay={100} className="h-full">
+              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">04</span>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">50+ European Tour Pros Fitted</h3>
+                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Trust from 50+ European Tour professionals who know the difference between good and great fitting.
                 </p>
-                <p className="text-xs text-gray-600 font-inter">✔ Trackman-certified equipment analysis</p>
+                <p className="text-sm text-accent mt-auto font-inter">Trackman-certified equipment analysis</p>
               </CrystalCard>
             </ScrollReveal>
 
-            <ScrollReveal delay={200}>
-              <CrystalCard className="p-6" hover="glow">
-                <div className="text-4xl mb-4">📝</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-white">Published Writer</h3>
-                <p className="text-sm text-gray-500 font-inter">
+            <ScrollReveal delay={200} className="h-full">
+              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">05</span>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Published Writer</h3>
+                <p className="text-base text-gray-400 leading-relaxed font-inter">
                   Featured in Today&apos;s Golfer, National Club Golfer, and golf tip videos for Golfshake.com
                 </p>
               </CrystalCard>
             </ScrollReveal>
 
-            <ScrollReveal delay={300}>
-              <CrystalCard className="p-6" hover="glow">
-                <div className="text-4xl mb-4">🎯</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-white">Swing Specialist</h3>
-                <p className="text-sm text-gray-500 mb-2 font-inter">
+            <ScrollReveal delay={300} className="h-full">
+              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">06</span>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Swing Specialist</h3>
+                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Modern teaching methods from tee to green.
                 </p>
-                <p className="text-xs text-gray-600 font-inter">✔ Session by Session Tuition available</p>
+                <p className="text-sm text-accent mt-auto font-inter">Session by Session Tuition available</p>
               </CrystalCard>
             </ScrollReveal>
           </div>

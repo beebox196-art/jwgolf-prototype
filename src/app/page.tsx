@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="flex-1 flex-col">
       {/* ── Hero Section ── Editorial magazine feel */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+      <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
         {/* Hero image — full bleed, desaturated */}
         <div className="absolute inset-0">
           <Image
@@ -24,7 +24,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30" />
         </div>
 
-        <div className="section-container relative z-10">
+        <div className="section-container relative z-10 flex-1 flex items-center justify-center pt-28 pb-16">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             {/* Overline */}
             <div className="flex items-center justify-center gap-3 mb-2">
@@ -33,8 +33,10 @@ export default function Home() {
               <div className="w-12 h-[1px] bg-accent" />
             </div>
 
-            <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-playfair font-bold tracking-tight leading-[1.05]">
-              <span className="block mb-3 text-white">Your Golf Game Is</span>
+            <h1 className="text-[2.5rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] font-playfair font-bold tracking-tight leading-[1.08]">
+              <span className="block mb-3 text-white">Your Golf Game</span>
+              <span className="block mb-3 text-white sm:hidden">Is</span>
+              <span className="hidden sm:inline text-white">Is </span>
               <span className="accent-gradient-text">
                 <BlurText text="One Clear Fix Away" speed={50} delay={400} />
               </span>
@@ -59,13 +61,13 @@ export default function Home() {
         </div>
 
         {/* Scroll cue — quiet affordance above the social proof bar */}
-        <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2 pointer-events-none">
+        <div className="relative z-10 hidden md:flex flex-col items-center gap-2 mb-6 pointer-events-none">
           <span className="text-[10px] tracking-[0.3em] uppercase text-gray-500 font-inter">Scroll</span>
           <span className="scroll-cue-line" />
         </div>
 
-        {/* Social proof bar — bottom of hero */}
-        <div className="absolute bottom-0 w-full">
+        {/* Social proof bar — bottom of hero (in-flow so it never overlaps hero content) */}
+        <div className="w-full mt-auto">
           <div className="border-y border-white/[0.06] py-6 bg-black/50 backdrop-blur-sm">
             <div className="section-container">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-4">

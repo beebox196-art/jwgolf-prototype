@@ -48,7 +48,8 @@ export default function ContactPage() {
                 <p className="text-gray-500 mb-6 font-inter">
                   In-person coaching in Leeds or online coaching from anywhere
                 </p>
-                <a href="https://calendly.com/james-whittaker-golf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
+                {/* TODO(James): replace with live Calendly URL once confirmed. Placeholder links to Book section so nothing breaks. */}
+                <a href="#booking" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
                   📅 Book Now
                 </a>
               </CrystalCard>
@@ -76,9 +77,16 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-2xl font-playfair font-bold text-white mb-4">Leeds Facility</h3>
                 <p className="text-gray-500 mb-6 font-inter">
-                  Private coaching facility in Leeds, Yorkshire
+                  Oulton Hall Driving Range, Leeds
                 </p>
-                <p className="text-accent font-playfair">Leeds, Yorkshire</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Rothwell+Ln%2C+Oulton%2C+Leeds+LS26+8HN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair"
+                >
+                  📍 Rothwell Ln, Oulton, Leeds LS26 8HN — Get Directions
+                </a>
               </CrystalCard>
             </ScrollReveal>
           </div>
@@ -209,8 +217,9 @@ export default function ContactPage() {
                 </GoldButton>
 
                 <p className="text-center text-sm text-gray-600 mt-4 font-inter">
-                  Or <Link href="https://calendly.com/james-whittaker-golf" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                    book directly via Calendly
+                  {/* TODO(James): swap #booking for live Calendly URL once confirmed */}
+                  Or <Link href="#booking" className="text-accent hover:underline">
+                    book online
                   </Link>
                 </p>
               </form>
@@ -598,15 +607,18 @@ export default function ContactPage() {
           <ScrollReveal>
             <CrystalCard className="overflow-hidden" hover="glow">
               <div className="aspect-video bg-surface-card flex items-center justify-center">
-                <div className="text-center px-6">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Rothwell+Ln%2C+Oulton%2C+Leeds+LS26+8HN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-center px-6 group"
+                >
                   <div className="text-6xl mb-4">📍</div>
-                  <h3 className="text-2xl font-playfair font-bold text-white mb-2">Leeds, Yorkshire</h3>
-                  <p className="text-gray-400 font-inter">Private coaching facility with Trackman &amp; indoor/outdoor hitting areas</p>
-                  {/* PLACEHOLDER: exact venue name to be confirmed with James. Replace once known. */}
-                  <p className="text-sm text-gray-600 mt-4 font-inter">
-                    Exact address and venue name provided upon booking
-                  </p>
-                </div>
+                  <h3 className="text-2xl font-playfair font-bold text-white mb-2 group-hover:text-accent transition-colors">Oulton Hall Driving Range</h3>
+                  <p className="text-gray-400 font-inter">Rothwell Ln, Oulton, Leeds LS26 8HN</p>
+                  <p className="text-accent mt-3 font-playfair">Open in Google Maps for directions →</p>
+                  {/* PLACEHOLDER: confirm with James whether he wants a different venue name and whether he is permitted to use it. */}
+                </a>
               </div>
               <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="text-center">
@@ -618,7 +630,7 @@ export default function ContactPage() {
                 <div className="text-center">
                   <h4 className="font-bold text-white mb-2 font-playfair">Getting There</h4>
                   <p className="text-sm text-gray-500 font-inter">
-                    Leeds-based; directions sent after booking
+                    Rothwell Ln, Oulton, Leeds LS26 8HN
                   </p>
                 </div>
                 <div className="text-center">
@@ -682,9 +694,9 @@ export default function ContactPage() {
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="https://calendly.com/james-whittaker-golf">
+            <Link href="#booking">
               <GoldButton variant="primary" size="lg" pulse>
-                Book Directly
+                Book Now
               </GoldButton>
             </Link>
             <Link href="#booking">
