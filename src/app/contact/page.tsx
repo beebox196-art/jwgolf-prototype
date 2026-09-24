@@ -4,6 +4,7 @@ import BlurText from "@/components/BlurText";
 import GoldButton from "@/components/GoldButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import AuroraBackground from "@/components/AuroraBackground";
+import InstagramIcon from "@/components/InstagramIcon";
 
 export default function ContactPage() {
   return (
@@ -48,8 +49,8 @@ export default function ContactPage() {
                 <p className="text-gray-500 mb-6 font-inter">
                   In-person coaching in Leeds or online coaching from anywhere
                 </p>
-                {/* TODO(James): replace with live Calendly URL once confirmed. Placeholder links to Book section so nothing breaks. */}
-                <a href="#booking" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
+                {/* James's live booking system — Acuity Scheduling */}
+                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
                   📅 Book Now
                 </a>
               </CrystalCard>
@@ -90,6 +91,31 @@ export default function ContactPage() {
               </CrystalCard>
             </ScrollReveal>
           </div>
+        </div>
+      </section>
+
+      {/* Follow on Instagram — prominent social CTA */}
+      <section className="section-padding bg-black border-t border-white/[0.06]">
+        <div className="section-container max-w-3xl mx-auto text-center">
+          <ScrollReveal>
+            <CrystalCard variant="gold" className="p-8" hover="glow">
+              <div className="w-16 h-16 mx-auto bg-accent/10 rounded-2xl flex items-center justify-center text-accent mb-5">
+                <InstagramIcon size={30} />
+              </div>
+              <h2 className="text-3xl font-playfair font-bold text-white mb-3">Follow the Journey</h2>
+              <p className="text-gray-400 mb-6 font-inter">
+                Coaching tips, swing breakdowns and Tour insights — daily on Instagram.
+              </p>
+              <a
+                href="https://www.instagram.com/jwhitaker_golf/?hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-inter"
+              >
+                <InstagramIcon size={18} /> @jwhitaker_golf
+              </a>
+            </CrystalCard>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -217,10 +243,9 @@ export default function ContactPage() {
                 </GoldButton>
 
                 <p className="text-center text-sm text-gray-600 mt-4 font-inter">
-                  {/* TODO(James): swap #booking for live Calendly URL once confirmed */}
-                  Or <Link href="#booking" className="text-accent hover:underline">
-                    book online
-                  </Link>
+                  Or <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                    book online now
+                  </a>
                 </p>
               </form>
             </CrystalCard>
@@ -694,11 +719,11 @@ export default function ContactPage() {
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="#booking">
+            <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer">
               <GoldButton variant="primary" size="lg" pulse>
                 Book Now
               </GoldButton>
-            </Link>
+            </a>
             <Link href="#booking">
               <GoldButton variant="glass" size="lg">
                 Fill Out Form

@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { ReactNode } from "react";
+import InstagramIcon from "@/components/InstagramIcon";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -58,20 +59,30 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 <Link href="/" className="nav-link font-inter text-sm">Home</Link>
                 <Link href="/about" className="nav-link font-inter text-sm">About</Link>
                 <Link href="/lessons" className="nav-link font-inter text-sm">Lessons</Link>
-                <Link href="/contact" className="nav-link font-inter text-sm">Book</Link>
+                <Link href="/contact" className="nav-link font-inter text-sm">Contact</Link>
               </div>
 
-              {/* Direct contact — phone + email in header on every page */}
-              <div className="hidden lg:flex items-center gap-5 text-sm font-inter">
+              {/* Direct contact — phone + Instagram + email in header on every page */}
+              <div className="hidden lg:flex items-center gap-7 text-sm font-inter text-gray-500">
+                <span className="h-5 w-[1px] bg-white/[0.08]" aria-hidden="true" />
                 <a
                   href="tel:07810647976"
-                  className="nav-link flex items-center gap-1.5 whitespace-nowrap"
+                  className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent transition-colors"
                 >
                   <span aria-hidden="true">📱</span> 07810 647976
                 </a>
                 <a
+                  href="https://www.instagram.com/jwhitaker_golf/?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent transition-colors"
+                  aria-label="James Whitaker Golf on Instagram"
+                >
+                  <InstagramIcon size={16} /> @jwhitaker_golf
+                </a>
+                <a
                   href="mailto:james@jwgolf.co.uk"
-                  className="nav-link flex items-center gap-1.5 whitespace-nowrap"
+                  className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent transition-colors"
                 >
                   <span aria-hidden="true">✉️</span> Email
                 </a>
@@ -85,9 +96,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 >
                   Call
                 </a>
-                <Link href="/contact#booking" className="btn-primary px-6 py-2 text-sm">
+                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2 text-sm">
                   Book Now
-                </Link>
+                </a>
               </div>
 
               <div className="md:hidden flex items-center gap-2">
@@ -98,12 +109,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 >
                   📱 Call
                 </a>
-                <Link
-                  href="/contact#booking"
+                <a
+                  href="https://app.acuityscheduling.com/schedule.php?owner=34607297"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary px-4 py-2 text-sm"
                 >
                   Book
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -126,6 +139,17 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   <br />
                   📱 <a href="tel:07810647976" className="hover:text-accent transition-colors">07810 647976</a>
                 </p>
+                <div className="pt-2">
+                  <a
+                    href="https://www.instagram.com/jwhitaker_golf/?hl=en"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/40 text-accent hover:bg-accent hover:text-white transition-colors text-sm font-inter"
+                    aria-label="Follow James Whitaker Golf on Instagram"
+                  >
+                    <InstagramIcon size={16} /> @jwhitaker_golf
+                  </a>
+                </div>
               </div>
               <div>
                 <h4 className="text-white font-semibold mb-4 font-inter text-sm tracking-wider uppercase">Coaching</h4>
@@ -194,15 +218,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 © {new Date().getFullYear()} James Whitaker Golf Coaching. All rights reserved.
               </p>
               <div className="flex gap-6">
-                <Link href="#" className="text-gray-600 hover:text-white transition-colors font-inter text-sm">
-                  Instagram
-                </Link>
-                <Link href="#" className="text-gray-600 hover:text-white transition-colors font-inter text-sm">
-                  YouTube
-                </Link>
-                <Link href="#" className="text-gray-600 hover:text-white transition-colors font-inter text-sm">
-                  LinkedIn
-                </Link>
+                <a
+                  href="https://www.instagram.com/jwhitaker_golf/?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 hover:text-accent transition-colors font-inter text-sm flex items-center gap-1.5"
+                >
+                  <InstagramIcon size={15} /> Instagram
+                </a>
               </div>
             </div>
           </div>

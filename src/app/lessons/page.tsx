@@ -57,23 +57,23 @@ export default function LessonsPage() {
             <CrystalCard className="p-8">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div className="text-center">
-                  <div className="text-4xl mb-3">🏆</div>
+                  <div className="text-2xl mb-3 text-accent font-playfair font-bold">01</div>
                   <h3 className="font-bold text-accent mb-2 font-playfair">Proven</h3>
-                  <p className="text-sm text-gray-500 font-inter">
+                  <p className="text-sm text-gray-400 font-inter">
                     50+ European Tour professionals have trusted me with their games
                   </p>
                 </div>
                 <div className="text-center">
-                  <div className="text-4xl mb-3">🎯</div>
+                  <div className="text-2xl mb-3 text-accent font-playfair font-bold">02</div>
                   <h3 className="font-bold text-accent mb-2 font-playfair">One Fix Method</h3>
-                  <p className="text-sm text-gray-500 font-inter">
+                  <p className="text-sm text-gray-400 font-inter">
                     Not twenty swing thoughts. Just one clear instruction that works
                   </p>
                 </div>
                 <div className="text-center">
-                  <div className="text-4xl mb-3">📊</div>
+                  <div className="text-2xl mb-3 text-accent font-playfair font-bold">03</div>
                   <h3 className="font-bold text-accent mb-2 font-playfair">Trackman Powered</h3>
-                  <p className="text-sm text-gray-500 font-inter">
+                  <p className="text-sm text-gray-400 font-inter">
                     Data-driven coaching with the same technology the pros use
                   </p>
                 </div>

@@ -5,6 +5,7 @@ import BlurText from "@/components/BlurText";
 import GoldButton from "@/components/GoldButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import LineIcon from "@/components/LineIcon";
+import InstagramIcon from "@/components/InstagramIcon";
 
 export default function Home() {
   return (
@@ -46,11 +47,11 @@ export default function Home() {
               5 brain surgeries. 50+ Tour pros fitted. Leeds &amp; District Union Head Coach.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-              <Link href="/contact#booking">
+              <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer">
                 <GoldButton variant="primary" size="lg">
                   Book Your Assessment
                 </GoldButton>
-              </Link>
+              </a>
               <Link href="/about#story">
                 <GoldButton variant="glass" size="lg">
                   Hear My Story
@@ -222,7 +223,7 @@ export default function Home() {
             {/* In-Person — 2×1 */}
             <ScrollReveal className="md:col-span-2">
               <CrystalCard className="h-full p-8" hover="glow">
-                <div className="text-4xl mb-4">🏌️</div>
+                <div className="text-2xl mb-4 text-accent font-playfair font-bold">In-Person</div>
                 <h3 className="text-2xl font-playfair font-bold mb-3 text-white">In-Person Coaching</h3>
                 <p className="text-gray-400 mb-6 font-inter">
                   Trackman-powered analysis. One clear takeaway. Real improvement in your local Leeds coaching facility.
@@ -247,7 +248,7 @@ export default function Home() {
                 <div className="absolute top-4 right-4">
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-accent text-white">Most Popular</span>
                 </div>
-                <div className="text-4xl mb-4">💻</div>
+                <div className="text-2xl mb-4 text-accent font-playfair font-bold">Online</div>
                 <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Online Coaching</h3>
                 <p className="text-gray-400 mb-6 font-inter">
                   Professional coaching from anywhere. Upload your swing, get your One Clear Fix within 48 hours.
@@ -271,7 +272,7 @@ export default function Home() {
             {/* Fitting — 1×1 */}
             <ScrollReveal delay={200}>
               <CrystalCard className="h-full p-6" hover="glow">
-                <div className="text-3xl mb-3">🔧</div>
+                <div className="text-xl mb-3 text-accent font-playfair font-bold">Fitting</div>
                 <h3 className="text-xl font-playfair font-bold mb-2 text-white">Custom Fitting</h3>
                 <p className="text-gray-500 text-sm mb-4 font-inter">
                   The same fitting the pros get. Trackman-certified with tools to optimize your equipment.
@@ -287,7 +288,7 @@ export default function Home() {
             {/* Playing — 1×1 */}
             <ScrollReveal delay={300}>
               <CrystalCard className="h-full p-6" hover="glow">
-                <div className="text-3xl mb-3">🌳</div>
+                <div className="text-xl mb-3 text-accent font-playfair font-bold">On-Course</div>
                 <h3 className="text-xl font-playfair font-bold mb-2 text-white">Playing Lessons</h3>
                 <p className="text-gray-500 text-sm mb-4 font-inter">
                   Learn on the course. Strategy, course management, and real-game application.
@@ -367,9 +368,11 @@ export default function Home() {
                     <GoldButton variant="primary" size="md" className="flex-1 bg-white text-accent hover:bg-gray-100">
                       Upload Swing Video
                     </GoldButton>
-                    <GoldButton variant="secondary" size="md" className="flex-1 border-white/30 text-white hover:bg-white/10 hover:border-white/50">
-                      Book a Call
-                    </GoldButton>
+                    <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="flex-1">
+                      <GoldButton variant="secondary" size="md" className="w-full border-white/30 text-white hover:bg-white/10 hover:border-white/50">
+                        Book a Call
+                      </GoldButton>
+                    </a>
                   </div>
                 </form>
                 <p className="text-sm text-gray-400 mt-4 font-inter">
@@ -504,35 +507,64 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <ScrollReveal>
+            <ScrollReveal className="h-full">
               <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-3xl mb-4">🏆</div>
+                <div className="text-2xl mb-3 text-accent font-playfair font-bold">T</div>
                 <h3 className="text-lg font-playfair font-bold mb-2 text-white">Titleist Ambassador</h3>
                 <p className="text-sm text-gray-500 font-inter">Equipment expert &amp; fitter</p>
               </CrystalCard>
             </ScrollReveal>
-            <ScrollReveal delay={100}>
+            <ScrollReveal delay={100} className="h-full">
               <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-3xl mb-4">PGA</div>
+                <div className="text-2xl mb-3 text-accent font-playfair font-bold">PGA</div>
                 <h3 className="text-lg font-playfair font-bold mb-2 text-white">PGA Professional</h3>
                 <p className="text-sm text-gray-500 font-inter">Certified coach</p>
               </CrystalCard>
             </ScrollReveal>
-            <ScrollReveal delay={200}>
+            <ScrollReveal delay={200} className="h-full">
               <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-3xl mb-4">Leeds</div>
+                <div className="text-2xl mb-3 text-accent font-playfair font-bold">LDC</div>
                 <h3 className="text-lg font-playfair font-bold mb-2 text-white">Leeds Head Coach</h3>
                 <p className="text-sm text-gray-500 font-inter">Union appointed</p>
               </CrystalCard>
             </ScrollReveal>
-            <ScrollReveal delay={300}>
+            <ScrollReveal delay={300} className="h-full">
               <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-3xl mb-4">📊</div>
+                <div className="text-2xl mb-3 text-accent font-playfair font-bold">50+</div>
                 <h3 className="text-lg font-playfair font-bold mb-2 text-white">50+ Tour Pros</h3>
                 <p className="text-sm text-gray-500 font-inter">Elite custom fitting</p>
               </CrystalCard>
             </ScrollReveal>
           </div>
+        </div>
+      </section>
+
+      {/* ── Follow on Instagram ── */}
+      <section className="section-padding bg-black border-t border-white/[0.06]">
+        <div className="section-container max-w-3xl mx-auto">
+          <ScrollReveal>
+            <CrystalCard variant="gold" className="p-8 md:p-10" hover="glow">
+              <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left">
+                <div className="w-16 h-16 flex-shrink-0 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
+                  <InstagramIcon size={30} />
+                </div>
+                <div className="flex-1">
+                  <h2 className="text-3xl font-playfair font-bold text-white mb-2">Follow the Journey</h2>
+                  <p className="text-gray-400 font-inter">
+                    Coaching tips, swing breakdowns and Tour insights — daily on Instagram.
+                  </p>
+                </div>
+                <a
+                  href="https://www.instagram.com/jwhitaker_golf/?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-inter whitespace-nowrap"
+                >
+                  <InstagramIcon size={18} /> @jwhitaker_golf
+                </a>
+              </div>
+            </CrystalCard>
+          </ScrollReveal>
         </div>
       </section>
     </div>
