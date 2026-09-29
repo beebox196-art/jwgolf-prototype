@@ -50,7 +50,7 @@ export default function ContactPage() {
                   In-person coaching in Leeds or online coaching from anywhere
                 </p>
                 {/* James's live booking system — Acuity Scheduling */}
-                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
+                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
                   📅 Book Now
                 </a>
               </CrystalCard>
@@ -243,7 +243,7 @@ export default function ContactPage() {
                 </GoldButton>
 
                 <p className="text-center text-sm text-gray-600 mt-4 font-inter">
-                  Or <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  Or <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                     book online now
                   </a>
                 </p>
@@ -758,7 +758,7 @@ export default function ContactPage() {
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer">
+            <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer">
               <GoldButton variant="primary" size="lg" pulse>
                 Book Now
               </GoldButton>

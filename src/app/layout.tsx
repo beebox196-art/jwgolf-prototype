@@ -96,7 +96,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 >
                   Call
                 </a>
-                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2 text-sm">
+                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2 text-sm">
                   Book Now
                 </a>
               </div>
@@ -110,7 +110,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   📱 Call
                 </a>
                 <a
-                  href="https://app.acuityscheduling.com/schedule.php?owner=34607297"
+                  href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary px-4 py-2 text-sm"

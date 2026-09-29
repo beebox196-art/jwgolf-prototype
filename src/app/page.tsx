@@ -47,7 +47,7 @@ export default function Home() {
               5 brain surgeries. 50+ Tour pros fitted. Leeds &amp; District Union Head Coach.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-              <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297" target="_blank" rel="noopener noreferrer">
+              <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer">
                 <GoldButton variant="primary" size="lg">
                   Book Your Assessment
                 </GoldButton>
