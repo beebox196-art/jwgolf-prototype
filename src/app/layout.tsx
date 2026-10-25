@@ -4,6 +4,7 @@ import "./globals.css";
 import Link from "next/link";
 import { ReactNode } from "react";
 import InstagramIcon from "@/components/InstagramIcon";
+import StructuredData from "@/components/StructuredData";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-black text-white font-sans">
+        <StructuredData />
         <nav className="sticky top-0 z-50 backdrop-blur-xl bg-black/70 border-b border-white/[0.06]">
           <div className="section-container">
             <div className="flex items-center justify-between py-4 md:py-5">
