@@ -5,6 +5,7 @@ import GoldButton from "@/components/GoldButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import AuroraBackground from "@/components/AuroraBackground";
 import InstagramIcon from "@/components/InstagramIcon";
+import { BOOKING } from "@/lib/booking";
 
 export default function ContactPage() {
   return (
@@ -50,7 +51,7 @@ export default function ContactPage() {
                   In-person coaching in Leeds or online coaching from anywhere
                 </p>
                 {/* James's live booking system — Acuity Scheduling */}
-                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
+                <a href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors font-playfair">
                   📅 Book Now
                 </a>
               </CrystalCard>
@@ -243,7 +244,7 @@ export default function ContactPage() {
                 </GoldButton>
 
                 <p className="text-center text-sm text-gray-600 mt-4 font-inter">
-                  Or <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  Or <a href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                     book online now
                   </a>
                 </p>
@@ -263,6 +264,36 @@ export default function ContactPage() {
             </p>
           </div>
 
+
+          {/* Book an online lesson — enquiry routes live in booking.ts */}
+          <ScrollReveal>
+            <CrystalCard variant="gold" className="p-8 mb-10" hover="glow">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-playfair font-bold text-white mb-2">Book An Online Lesson</h3>
+                <p className="text-gray-400 font-inter">
+                  Online lessons are booked as a conversation first — send me your swing and your goals,
+                  and I&apos;ll come back with a session time and what we&apos;ll work on.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href={BOOKING.ONLINE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter"
+                >
+                  Enquire on WhatsApp
+                </a>
+                <a
+                  href={BOOKING.ONLINE_EMAIL}
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-inter"
+                >
+                  Enquire by Email
+                </a>
+              </div>
+            </CrystalCard>
+          </ScrollReveal>
+
           {/* Two ways to send your video */}
           <ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -273,7 +304,7 @@ export default function ContactPage() {
                   Record your swing on your phone and send it straight to me. The quickest way — no forms.
                 </p>
                 <a
-                  href="https://wa.me/447810647976?text=Hi%20James%2C%20I%27d%20like%20a%20free%20swing%20assessment"
+                  href={BOOKING.ASSESSMENT_WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter"
@@ -292,7 +323,7 @@ export default function ContactPage() {
                   Prefer email? Attach your video and any notes, and I&apos;ll reply within 48 hours.
                 </p>
                 <a
-                  href="mailto:james@jwgolf.co.uk?subject=Free%20Swing%20Assessment&body=Hi%20James%2C%0A%0AHere%27s%20my%20swing%20video%20for%20a%20free%20assessment.%0A%0AWhat%20I%27d%20like%20help%20with%3A%20"
+                  href={BOOKING.ASSESSMENT_EMAIL}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-inter"
                 >
                   📧 Email james@jwgolf.co.uk
@@ -730,8 +761,8 @@ export default function ContactPage() {
             </p>
           </ScrollReveal>
           <ScrollReveal delay={200}>
-            <a href="mailto:booking@jameswhittakergolf.com" className="inline-block px-8 py-4 bg-black text-accent font-bold rounded-sm hover:bg-black/80 transition-colors text-xl font-playfair">
-              booking@jameswhittakergolf.com
+            <a href="mailto:james@jwgolf.co.uk" className="inline-block px-8 py-3 sm:py-4 bg-black text-accent font-bold rounded-sm hover:bg-black/80 transition-colors text-base sm:text-xl font-playfair break-all">
+              james@jwgolf.co.uk
             </a>
           </ScrollReveal>
           <ScrollReveal delay={300}>
@@ -758,11 +789,9 @@ export default function ContactPage() {
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer">
-              <GoldButton variant="primary" size="lg" pulse>
+            <GoldButton variant="primary" size="lg" pulse href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
                 Book Now
               </GoldButton>
-            </a>
             <Link href="#booking">
               <GoldButton variant="glass" size="lg">
                 Fill Out Form

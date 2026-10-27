@@ -9,12 +9,14 @@ const BASE_URL = "https://jwgolf.co.uk";
  * pass; change it when page content actually changes.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-10-25");
+  const lastModified = new Date("2026-10-27");
 
   const routes: { path: string; changeFrequency: "weekly" | "monthly"; priority: number }[] = [
     { path: "/", changeFrequency: "weekly", priority: 1.0 },
     { path: "/about", changeFrequency: "monthly", priority: 0.9 },
     { path: "/lessons", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/custom-fitting", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/story", changeFrequency: "monthly", priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   ];
 

@@ -37,6 +37,14 @@
   --font-inter: var(--font-inter);
 }
 
+/* The scroll-reveal animation starts elements translated by 40px, which reaches
+   past the mobile gutter and opens a horizontal scrollbar. Clipping the page
+   horizontally keeps every route locked to the viewport width without creating
+   a scroll container (the sticky header keeps working). */
+html {
+  overflow-x: clip;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -44,6 +52,7 @@ body {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 /* ═══════════════════════════════════════════
@@ -232,6 +241,21 @@ body {
 
 .gold-btn:active {
   transform: translateY(0);
+}
+
+/* Visible keyboard focus ring on every CTA */
+.gold-btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* `.gold-btn` transitions `all`, which would fade the focus ring in over
+   0.4s. Show it instantly instead. */
+.gold-btn:focus-visible {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity;
 }
 
 .gold-btn--primary {

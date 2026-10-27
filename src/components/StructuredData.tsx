@@ -24,6 +24,13 @@
  * - The address is the one printed on the contact page (Oulton Hall
  *   Driving Range, Rothwell Ln, Oulton, Leeds LS26 8HN) — the venue where
  *   lessons are held, not a home address.
+ * - "Titleist Ambassador" and "Leeds & District Union Head Coach" were
+ *   removed from this schema on 27 Oct 2026. The ambassador claim is
+ *   unconfirmed (current vs historical — STATUS.md open item 2) and the
+ *   Leeds & District role is a past appointment, so neither is encoded
+ *   as a current credential here.
+ * - `worksFor` now points at Oulton Hall Academy, which is where the
+ *   coaching, fitting and events actually happen.
  */
 
 const SITE_URL = "https://jwgolf.co.uk";
@@ -65,6 +72,17 @@ const services = [
   },
   {
     "@type": "Service",
+    "@id": `${SITE_URL}/#service-custom-fitting-page`,
+    name: "Custom Fitting",
+    serviceType: "Golf Club Fitting",
+    description:
+      "A 30-minute TrackMan custom fitting at Oulton Hall Academy, Leeds, covering length, lie, loft, shaft flex and weight, and grip — matched to the golfer's own swing.",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: { "@type": "City", name: "Leeds" },
+    url: `${SITE_URL}/custom-fitting`,
+  },
+  {
+    "@type": "Service",
     "@id": `${SITE_URL}/#service-playing-lessons`,
     name: "Playing Lessons",
     serviceType: "On-Course Golf Coaching",
@@ -84,27 +102,32 @@ const jsonLd = {
       name: "James Whitaker",
       jobTitle: "PGA Professional",
       description:
-        "PGA Professional golf coach based in Leeds, Yorkshire. Certified by the Professional Golfers' Association. Teaches in person at the Leeds facility and online, and fits clubs using Trackman-certified equipment analysis.",
+        "PGA Professional golf coach based in Leeds, Yorkshire, Head of Academy at Oulton Hall Academy. Coaches one-to-one lessons in person at the Leeds facility, online coaching from anywhere, and club fitting using TrackMan-certified equipment analysis.",
       image: `${SITE_URL}/images/coaching/james-portrait.jpg`,
       url: `${SITE_URL}/about`,
       telephone: PHONE,
       email: "james@jwgolf.co.uk",
       sameAs: ["https://www.instagram.com/jwhitaker_golf/"],
       worksFor: { "@id": `${SITE_URL}/#organization` },
-      affiliation: {
-        "@type": "Organization",
-        name: "Titleist",
-        description: "Titleist Ambassador and official fitting partner.",
-      },
       knowsAbout: [
         "Golf Coaching",
         "Custom Club Fitting",
         "Online Golf Coaching",
       ],
-      hasOccupation: {
-        "@type": "Occupation",
-        name: "Leeds & District Union Head Coach",
-        occupationLocation: { "@type": "Place", name: "Leeds, Yorkshire" },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#oulton-hall-academy`,
+      name: "Oulton Hall Academy",
+      description:
+        "Golf coaching academy in Leeds, Yorkshire — the venue where James Whitaker teaches, fits clubs and runs events.",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Rothwell Ln, Oulton",
+        addressLocality: "Leeds",
+        addressRegion: "Yorkshire",
+        postalCode: "LS26 8HN",
+        addressCountry: "GB",
       },
     },
     {
@@ -113,7 +136,7 @@ const jsonLd = {
       name: "James Whitaker Golf Coaching",
       url: SITE_URL,
       description:
-        "Golf coaching in Leeds and online with James Whitaker, PGA Professional. In-person lessons, online coaching, custom club fitting and playing lessons, using Trackman analysis at the Leeds facility.",
+        "Golf coaching in Leeds and online with James Whitaker, PGA Professional. In-person lessons, online coaching, custom club fitting and playing lessons, using TrackMan analysis at Oulton Hall Academy, Leeds.",
       image: `${SITE_URL}/images/brand.png`,
       logo: `${SITE_URL}/images/logo.png`,
       telephone: PHONE,

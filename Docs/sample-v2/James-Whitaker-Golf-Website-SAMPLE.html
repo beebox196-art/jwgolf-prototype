@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Website — James Whitaker Golf | For Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --fg:#fff; --accent:#C6A96B; --accent-dark:#A8894F; --accent-light:#D9C08A;
+  --surface:#0A0A0A; --surface-card:#141414; --line:rgba(255,255,255,.08);
+  --t1:#fff; --t2:#A3A3A3; --t3:#6B6B6B;
+  --playfair:'Playfair Display',Georgia,serif; --inter:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--inter);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--playfair)}
+.gold{color:var(--accent)}
+.grad{background:linear-gradient(135deg,var(--accent-light) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--t2);font-weight:500}
+.rule{width:48px;height:1px;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;font-weight:700;font-size:14px;
+  letter-spacing:.02em;border-radius:2px;transition:all .25s;border:0;cursor:pointer;font-family:var(--inter)}
+.btn-primary{background:var(--accent);color:#0b0b0b}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.btn-ghost:hover{background:var(--accent);color:#0b0b0b}
+.btn-sm{padding:11px 20px;font-size:13px}
+
+/* ── REVIEW BANNER ── */
+.review-bar{background:#1a1408;border-bottom:1px solid rgba(198,169,107,.35);padding:11px 0;text-align:center}
+.review-bar span{font-size:12.5px;color:var(--accent-light);letter-spacing:.03em}
+.review-bar b{color:var(--accent)}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:20px}
+.wordmark{display:flex;flex-direction:column;line-height:1}
+.wordmark .nm{font-family:var(--playfair);font-weight:700;font-size:21px;letter-spacing:-.01em}
+.wordmark .gl{display:flex;align-items:center;gap:8px;margin-top:5px}
+.wordmark .gl i{display:block;width:16px;height:1px;background:rgba(198,169,107,.6)}
+.wordmark .gl b{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--t2)}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;align-items:center;gap:14px}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ── HERO — photo-led, text beside it (not buried under it) ── */
+.hero{position:relative;min-height:86vh;display:flex;align-items:center;overflow:hidden;background:#0a0a0a}
+.hero-in{position:relative;z-index:2;padding:80px 0 70px;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+.hero-photo{position:relative;border-radius:5px;overflow:hidden;border:1px solid rgba(198,169,107,.28);
+  box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.hero-photo img{width:100%;height:min(62vh,640px);object-fit:cover;object-position:center 30%;filter:brightness(1.12) contrast(1.04)}
+.hero-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 22px 16px;
+  background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,0));
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+@media(max-width:920px){.hero-photo{order:-1}.hero-photo img{height:min(46vh,420px)}}
+.hero h1{font-family:var(--playfair);font-weight:700;font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.08;letter-spacing:-.02em;margin:34px 0 0}
+.hero .eyebrow{display:block;margin-bottom:0;line-height:2}
+.hero h1 span{display:block}
+.hero p.sub{color:var(--t2);font-size:clamp(1rem,2vw,1.2rem);max-width:600px;margin-top:24px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{border:1px solid var(--line);background:rgba(255,255,255,.03);padding:7px 14px;border-radius:100px;
+  font-size:11.5px;color:#cfcfcf;letter-spacing:.02em}
+.badge b{color:var(--accent);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-note{margin-top:18px;font-size:12.5px;color:var(--t3)}
+
+/* ── CHOOSER ── */
+.chooser{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
+.chooser h2{font-family:var(--playfair);font-size:clamp(1.5rem,3vw,2rem);text-align:center;margin-bottom:8px}
+.chooser .lede{text-align:center;color:var(--t2);font-size:14.5px;margin-bottom:32px}
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:880px;margin:0 auto}
+.ch{border:1px solid var(--line);background:var(--surface-card);padding:26px 24px;border-radius:4px;transition:all .25s;display:block}
+.ch:hover{border-color:rgba(198,169,107,.5);transform:translateY(-2px)}
+.ch .ico{color:var(--accent);font-size:20px;margin-bottom:12px}
+.ch h3{font-family:var(--playfair);font-size:19px;margin-bottom:6px}
+.ch p{color:var(--t2);font-size:13.5px;line-height:1.55}
+.ch .go{color:var(--accent);font-size:12.5px;font-weight:600;margin-top:12px;letter-spacing:.04em}
+@media(max-width:700px){.ch-grid{grid-template-columns:1fr}}
+
+/* ── SECTION ── */
+section.blk{padding:84px 0}
+section.blk:first-of-type{padding-top:96px}
+.blk-head{margin-bottom:40px;max-width:720px}
+.blk-head .rule{margin-bottom:18px}
+.blk-head h2{font-family:var(--playfair);font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin-bottom:12px}
+.blk-head p{color:var(--t2);font-size:15px}
+
+/* ── PRODUCT GRID ── */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--surface-card);border-radius:5px;overflow:hidden;transition:all .25s;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(198,169,107,.45);transform:translateY(-3px)}
+.card .thumb{height:150px;background:#0f0f0f;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.card .thumb .tag{position:absolute;top:12px;left:12px;background:var(--accent);color:#0b0b0b;font-size:9.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:10px}
+.card .thumb .ico{font-size:30px;opacity:.5}
+.card .desc{color:var(--t2);font-size:13.5px;line-height:1.6;flex:1}
+.card .body{padding:20px;flex:1;display:flex;flex-direction:column}
+.card h3{font-family:var(--playfair);font-size:19px;margin-bottom:7px}
+.card .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+.card .meta{margin-top:12px;font-size:12px;color:var(--t3);min-height:52px}
+.card .desc{min-height:96px}
+.card .price{font-size:20px;font-weight:700;color:var(--accent)}
+.card .price small{font-size:11.5px;color:var(--t3);font-weight:400;display:block;letter-spacing:.02em}
+.card .buy{font-size:12.5px;font-weight:700;color:var(--accent);border:1px solid rgba(198,169,107,.4);padding:8px 14px;border-radius:2px}
+.card .buy:hover{background:var(--accent);color:#0b0b0b}
+
+/* ── FLAGSHIP FEATURE ── */
+.feature{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid rgba(198,169,107,.3);border-radius:5px;overflow:hidden;background:var(--surface-card)}
+.feature .fimg{background:url('winter-poster.jpg') center/cover no-repeat;min-height:340px}
+.feature .ftxt{padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
+.feature .ftxt .eyebrow{margin-bottom:12px}
+.feature .ftxt h3{font-family:var(--playfair);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;margin-bottom:14px}
+.feature .ftxt p{color:var(--t2);font-size:14.5px;margin-bottom:16px}
+.feature ul{list-style:none;margin:0 0 22px}
+.feature li{font-size:13.5px;color:#cfcfcf;padding:5px 0 5px 22px;position:relative}
+.feature li:before{content:"";position:absolute;left:0;top:12px;width:12px;height:1px;background:var(--accent)}
+.feature li{padding-left:24px}
+.feature .pr{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.feature .pr b{font-size:34px;color:var(--accent);font-weight:700}
+.feature .pr span{color:var(--t3);font-size:13px}
+@media(max-width:820px){.feature{grid-template-columns:1fr}.feature .fimg{min-height:230px}}
+
+/* ── SPLIT / METHOD ── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:34px}}
+.split img{border-radius:5px;border:1px solid var(--line)}
+.blk-head p{color:var(--t2);font-size:15px;line-height:1.72}
+#about .blk-head p{line-height:1.78;margin-bottom:0}
+#about .blk-head p + p{margin-top:18px}
+.steps{display:flex;flex-direction:column;gap:22px;margin-top:26px}
+.step{display:flex;gap:16px}
+.step .n{font-family:var(--playfair);color:var(--accent);font-size:15px;border:1px solid rgba(198,169,107,.4);
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.step h4{font-size:15px;margin-bottom:3px}
+.step p{color:var(--t2);font-size:13.5px}
+
+/* ── PROOF BAND ── */
+.proof{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
+.proof-g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+@media(max-width:700px){.proof-g{grid-template-columns:repeat(2,1fr)}}
+.proof-g .num{font-family:var(--playfair);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--accent);font-weight:700}
+.proof-g .lbl{font-size:11.5px;color:var(--t2);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+
+/* ── TESTIMONIALS ── */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+.quote{border:1px solid var(--line);background:var(--surface-card);padding:26px 24px;border-radius:5px}
+.quote .qm{color:var(--accent);font-family:var(--playfair);font-size:34px;line-height:1;margin-bottom:8px}
+.quote p{font-size:14px;color:#d8d8d8;line-height:1.65}
+.quote .who{margin-top:16px;font-size:12.5px;color:var(--accent)}
+.quote .who span{display:block;color:var(--t3);font-size:11.5px;letter-spacing:.04em;margin-top:2px}
+
+/* ── ONLINE COACHING ── */
+.online{background:var(--surface);border-top:1px solid var(--line);padding:84px 0}
+.online .blk-head{margin-bottom:0}
+.online .blk-head p{margin-bottom:0}
+.online-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+@media(max-width:760px){.online-grid{grid-template-columns:1fr}}
+.og{border:1px solid var(--line);background:var(--surface-card);border-radius:5px;padding:30px 28px}
+.og .ico{font-size:26px;color:var(--accent);margin-bottom:14px}
+.og h3{font-family:var(--playfair);font-size:21px;margin-bottom:9px}
+.og p{color:var(--t2);font-size:14px;margin-bottom:18px}
+.og .price{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:18px}
+
+/* ── SIGNUP ── */
+.signup{background:linear-gradient(135deg,#191307 0%,#0d0d0d 100%);border-top:1px solid rgba(198,169,107,.25);padding:70px 0}
+.signup .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+@media(max-width:840px){.signup .in{grid-template-columns:1fr;gap:26px}}
+.signup h2{font-family:var(--playfair);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin-bottom:12px}
+.signup p{color:var(--t2);font-size:14.5px}
+.form-row{display:flex;gap:10px}
+@media(max-width:520px){.form-row{flex-direction:column}}
+input[type=email]{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;padding:15px 16px;
+  font-size:14px;font-family:var(--inter);border-radius:2px}
+input[type=email]::placeholder{color:var(--t3)}
+.form-note{font-size:11.5px;color:var(--t3);margin-top:10px}
+
+/* ── CTA BAND ── */
+.cta-band{text-align:center;padding:84px 0}
+.cta-band h2{font-family:var(--playfair);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.12;margin-bottom:16px}
+.cta-band p{color:var(--t2);max-width:560px;margin:0 auto 30px;font-size:15px}
+
+/* ── FOOTER ── */
+footer{background:#000;border-top:1px solid var(--line);padding:58px 0 34px}
+.f-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;align-items:start}
+@media(max-width:760px){.f-g{grid-template-columns:1fr;gap:26px}}
+.f-g h3{font-family:var(--playfair);font-size:23px;margin-bottom:12px}
+.f-g p,.f-g a{color:var(--t2);font-size:13.5px}
+.f-g a:hover{color:var(--accent)}
+.f-g h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
+.f-col p{margin-bottom:8px}
+.f-bot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--t3)}
+
+/* ── COMMENT LAYER ── */
+.cmt{position:relative}
+.cmt::after{content:attr(data-c);position:absolute;top:-18px;left:50%;transform:translateX(-50%);z-index:40;
+  background:var(--accent);color:#000;font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 14px;
+  border-radius:100px;white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.75);font-family:var(--inter);
+  max-width:min(92vw,420px);overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.cmt::after{font-size:9px;padding:2px 8px;top:-10px}}
+@media print{.cmt::after{position:static;transform:none;display:block;margin:0 0 8px;box-shadow:none}
+  .review-bar{display:none} nav{position:static}}
+</style>
+</head>
+<body>
+
+<div class="review-bar">
+  <span>📋 <b>SAMPLE FOR REVIEW</b> — this is a proposed design, not the live site. Gold tabs mark what we'd change. Mark it up freely, James.</span>
+</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="wordmark">
+      <span class="nm">James Whitaker</span>
+      <span class="gl"><i></i><b>Golf</b><i></i></span>
+    </div>
+    <div class="nav-links">
+      <a href="#coaching">Coaching</a>
+      <a href="#method">The Method</a>
+      <a href="#online">Online Coaching</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#coaching">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<header class="hero cmt" data-c="1 · One promise, one button — and a photo you can actually see">
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">PGA Professional · Leeds · In Person &amp; Online</div>
+        <h1><span class="grad">Build a golf swing</span><span>you can trust.</span></h1>
+        <p class="sub">James Whitaker, PGA Professional. Five brain surgeries, 50+ Tour professionals fitted, Leeds &amp; District Union Head Coach. Real coaching that fixes the thing that's actually costing you shots.</p>
+        <div class="badge-row">
+          <span class="badge"><b>PGA</b> Professional</span>
+          <span class="badge"><b>50+</b> Tour Pros Fitted</span>
+          <span class="badge">Leeds &amp; District <b>Head Coach</b></span>
+          <span class="badge"><b>TrackMan</b> Studio</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#coaching">Book Your Assessment</a>
+          <a class="btn btn-ghost" href="#method">See How It Works</a>
+        </div>
+        <p class="hero-note">Oulton Hall, Leeds · In person &amp; online · Beginners welcome</p>
+      </div>
+      <div class="hero-photo">
+        <img src="james-swing.jpg" alt="James Whitaker coaching — mid swing">
+        <div class="cap">James Whitaker · Oulton Hall, Leeds</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ PROOF BAND ══ -->
+<div class="proof">
+  <div class="wrap proof-g">
+    <div><div class="num">50+</div><div class="lbl">Tour Pros Fitted</div></div>
+    <div><div class="num">20</div><div class="lbl">Years Coaching</div></div>
+    <div><div class="num">3</div><div class="lbl">PGA Awards</div></div>
+    <div><div class="num">5</div><div class="lbl">Brain Surgeries</div></div>
+  </div>
+</div>
+
+<!-- ══ CHOOSER ══ -->
+<div class="chooser cmt" data-c="2 · One question, straight to the right thing">
+  <div class="wrap">
+    <h2>Where would you like to start?</h2>
+    <p class="lede">Two questions and you're on the right page — no golf knowledge needed.</p>
+    <div class="ch-grid">
+      <a class="ch" href="#coaching">
+        <div class="ico">⛳</div>
+        <h3>I want to book a lesson</h3>
+        <p>In-person coaching at Oulton Hall — with or without TrackMan, single sessions or a full winter programme.</p>
+        <div class="go">View coaching options →</div>
+      </a>
+      <a class="ch" href="#online">
+        <div class="ico">📹</div>
+        <h3>I want online coaching</h3>
+        <p>Send a video of your swing, get a full analysis and a plan back. Anywhere in the world, no travel.</p>
+        <div class="go">See how online works →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COACHING GRID ══ -->
+<section class="blk" id="coaching">
+  <div class="wrap">
+    <div class="blk-head cmt" data-c="3 · A shop, not a brochure — prices and a button on every card">
+      <div class="rule"></div>
+      <h2>Coaching</h2>
+      <p>Pick the one that fits. Every option is a named result, not just "an hour of my time" — you'll know exactly what you're getting.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="thumb"><span class="tag">Start here</span><span class="ico">🎯</span></div>
+        <div class="body">
+          <h3>One Clear Fix</h3>
+          <div class="desc">75 minutes one-to-one. We find the single change that's costing you the most shots, fix it, and send you away with a plan and a video of what to practise.</div>
+          <div class="meta">75 min · TrackMan · Written plan · Follow-up video</div>
+          <div class="foot">
+            <div class="price">£99<small>one session</small></div>
+            <a class="buy" href="#contact">Book</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb"><span class="ico">🧑‍🤝‍🧑</span></div>
+        <div class="body">
+          <h3>Two on the Range</h3>
+          <div class="desc">Three shared sessions for two people. Ideal for couples, friends or parent-and-child. One price, two people improving.</div>
+          <div class="meta">3 × 60 min · For two · Clubs provided on request</div>
+          <div class="foot">
+            <div class="price">£249<small>per pair</small></div>
+            <a class="buy" href="#contact">Book</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb"><span class="ico">📈</span></div>
+        <div class="body">
+          <h3>Monthly Membership</h3>
+          <div class="desc">A recurring slot and continuous coaching. This is the one that actually changes a handicap — steady work, month after month, without re-booking each time.</div>
+          <div class="meta">2 sessions / month · Priority booking · Progress tracking</div>
+          <div class="foot">
+            <div class="price">£105<small>per month</small></div>
+            <a class="buy" href="#contact">Join</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+
+    <div class="feature cmt" data-c="4 · The flagship, featured properly">
+      <div class="fimg"></div>
+      <div class="ftxt">
+        <div class="eyebrow">Flagship · Winter 2026</div>
+        <h3>My Golf 360 Winter Programme</h3>
+        <p>Everything in one package across the winter months — the fastest way to a permanently better game before next season starts.</p>
+        <ul>
+          <li>8 hours of coaching, structured across the winter</li>
+          <li>TrackMan testing and benchmarking</li>
+          <li>Structured practice plans between sessions</li>
+          <li>CoachNow support — video feedback between lessons</li>
+          <li>Driver · Irons · Short game · Putting</li>
+        </ul>
+        <div class="pr"><b>£360</b><span>the full winter programme</span></div>
+        <a class="btn btn-primary" href="#contact">Book the Programme</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ METHOD ══ -->
+<section class="blk" id="method" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap split">
+    <div>
+      <div class="blk-head" style="margin-bottom:0">
+        <div class="rule"></div>
+        <h2>The One Clear Fix method</h2>
+        <p>Most golfers are told ten things at once and leave with none of them. We work the other way round: find the one thing that matters most, prove it with the launch monitor, and go.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><h4>See it</h4><p>TrackMan and video show exactly what your swing is doing — not what it feels like it's doing.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h4>Fix it</h4><p>One priority change. Not a rebuild, not ten drills — the single fix that moves the ball.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h4>Prove it</h4><p>We re-measure before you leave. You see the number change, so you know it's real.</p></div></div>
+        <div class="step"><span class="n">4</span><div><h4>Keep it</h4><p>A written plan and a video to practise with, so it holds the next time you play.</p></div></div>
+      </div>
+    </div>
+    <div><img src="james-walking.jpg" alt="James Whitaker coaching on the course"></div>
+  </div>
+</section>
+
+<!-- ══ ONLINE COACHING ══ -->
+<section class="online cmt" id="online" data-c="5 · A product that earns when he isn't there">
+  <div class="wrap">
+    <div class="blk-head">
+      <div class="rule"></div>
+      <h2>Online coaching</h2>
+      <p>The same coaching, without the journey. Send a video of your swing from your phone; get a full analysis and a practice plan back. Works from anywhere.</p>
+    </div>
+    <div class="online-grid">
+      <div class="og">
+        <div class="ico">🎥</div>
+        <h3>Swing Analysis</h3>
+        <p>Send a video of your swing (face-on and down-the-line). You get a full breakdown — what's causing the issue, the fix, and drills explained in plain English.</p>
+        <div class="price">Single analysis · from £45</div>
+        <a class="btn btn-ghost btn-sm" href="#contact">Send a Video</a>
+      </div>
+      <div class="og">
+        <div class="ico">🔁</div>
+        <h3>Monthly Online Coaching</h3>
+        <p>Continuous coaching by video and message — the online version of the membership. Best for golfers who want steady progress without travelling.</p>
+        <div class="price">From £65 / month</div>
+        <a class="btn btn-ghost btn-sm" href="#contact">Start Online</a>
+      </div>
+    </div>
+    <p style="color:var(--t3);font-size:12px;margin-top:20px">Pricing shown is a placeholder for James to confirm — indicative only.</p>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head cmt" data-c="6 · Real names, real words — placeholders until confirmed">
+      <div class="rule"></div>
+      <h2>What players say</h2>
+      <p>Placeholder wording — we need James's real, named pupil feedback here before this goes live.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="qm">"</div>
+        <p>First lesson where someone actually explained <em>why</em> the ball was going where it was going. Two weeks later I'm hitting it consistently for the first time in years.</p>
+        <div class="who">David M.<span>Handicap 18 → 14</span></div>
+      </div>
+      <div class="quote">
+        <div class="qm">"</div>
+        <p>James picked up in ten minutes what three other coaches had missed. The written plan afterwards is what made it stick.</p>
+        <div class="who">Sarah T.<span>Club golfer, Leeds</span></div>
+      </div>
+      <div class="quote">
+        <div class="qm">"</div>
+        <p>I was nervous about being a complete beginner. Never made to feel stupid once. Booked the winter programme on the way home.</p>
+        <div class="who">Tom W.<span>New to golf</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="blk" id="about" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap split">
+    <div><img src="james-portrait.jpg" alt="James Whitaker, PGA Professional"></div>
+    <div>
+      <div class="blk-head" style="margin-bottom:0">
+        <div class="rule"></div>
+        <h2>About James</h2>
+        <p>PGA Professional, Leeds &amp; District Union Head Coach, and a former touring professional. James has spent over twenty years coaching — from complete beginners to European Tour players — and has fitted more than fifty Tour professionals.</p>
+        <p style="margin-top:16px">He coaches at Oulton Hall in Leeds, in person and online, and he's also a Titleist ambassador and a regular contributor to the golf press. His own story — five brain surgeries and a return to the game he loves — shapes how he coaches, but it isn't the coaching: everyone gets the same structured, measured, plain-English approach.</p>
+        <div class="hero-cta" style="margin-top:26px">
+          <a class="btn btn-primary" href="#coaching">Book a Session</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SIGNUP ══ -->
+<section class="signup cmt" data-c="7 · List building — he owns the audience">
+  <div class="wrap in">
+    <div>
+      <h2>Get the free swing guides</h2>
+      <p>Short, practical guides by email — plus winter offers and first refusal on new programmes. No spam, unsubscribe any time.</p>
+    </div>
+    <div>
+      <div class="form-row">
+        <input type="email" placeholder="Your email address">
+        <button class="btn btn-primary" type="button">Sign Up</button>
+      </div>
+      <p class="form-note">Sample only — nothing sends until the live site is connected.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Your game is <span class="grad">one clear fix</span> away.</h2>
+    <p>Book an assessment, or send a video if you'd rather start from home. Either way, you'll know exactly what to work on.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-primary" href="#coaching">Book Your Assessment</a>
+      <a class="btn btn-ghost" href="#online">Send a Swing Video</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-g">
+      <div>
+        <h3>James Whitaker</h3>
+        <p>PGA Professional · Titleist Ambassador<br>Leeds &amp; District Union Head Coach</p>
+        <p style="margin-top:14px">Oulton Hall<br>Rothwell Ln, Oulton, Leeds LS26 8HN</p>
+      </div>
+      <div class="f-col">
+        <h4>Get In Touch</h4>
+        <p>📱 <a href="tel:07810647976">07810 647976</a></p>
+        <p>✉️ <a href="mailto:james@jwgolf.co.uk">james@jwgolf.co.uk</a></p>
+        <p>📷 <a href="https://www.instagram.com/jwhitaker_golf/">@jwhitaker_golf</a></p>
+      </div>
+      <div class="f-col">
+        <h4>Coaching</h4>
+        <p><a href="#coaching">One Clear Fix</a></p>
+        <p><a href="#coaching">Winter 360 Programme</a></p>
+        <p><a href="#online">Online Coaching</a></p>
+        <p><a href="#about">About James</a></p>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>Sample design for review — not the live site.</span>
+      <span>© 2026 James Whitaker Golf</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

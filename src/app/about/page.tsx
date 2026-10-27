@@ -5,6 +5,8 @@ import BlurText from "@/components/BlurText";
 import GoldButton from "@/components/GoldButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import AuroraBackground from "@/components/AuroraBackground";
+import { BOOKING } from "@/lib/booking";
+import { PROS_CLAIM_ENABLED } from "@/lib/site-flags";
 
 export default function AboutPage() {
   return (
@@ -25,14 +27,16 @@ export default function AboutPage() {
         <div className="section-container relative z-10 text-center py-20">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="w-8 h-[1px] bg-accent" />
-            <span className="text-xs tracking-[0.3em] uppercase text-gray-500 font-inter">The Story</span>
+            <span className="text-xs tracking-[0.3em] uppercase text-gray-500 font-inter">About</span>
             <div className="w-8 h-[1px] bg-accent" />
           </div>
           <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 accent-gradient-text">
-            <BlurText text="The Resilient Coach" speed={50} delay={300} />
+            <BlurText text="James Whitaker, PGA" speed={50} delay={300} />
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto font-inter">
-            James Whitaker&apos;s journey from 5 brain surgeries to helping 50+ European Tour professionals
+          <p className="text-xl text-gray-400 max-w-3xl mx-auto font-inter">
+            PGA Professional at Oulton Hall Academy — building better golfers, one clear fix at a time.
+          </p>
           </p>
         </div>
       </section>
@@ -63,14 +67,14 @@ export default function AboutPage() {
                 <CrystalCard className="p-6 bg-white/[0.02]">
                   <h3 className="text-2xl font-playfair font-bold mb-4">The Philosophy</h3>
                   <p className="text-gray-400 mb-6 font-inter">
-                    Back in 2009, I was diagnosed with epilepsy that required five brain surgeries.
-                    I spent more time in hospitals than on golf courses. My recovery wasn&apos;t about
-                    fixing everything at once—it was about one day, one exercise, one victory at a time.
+                    My recovery was never about fixing everything at once — it was about one day,
+                    one exercise, one victory at a time. That is where this method comes from.
                   </p>
-                  <p className="text-gray-400 font-inter">
-                    That same principle applies to golf. You don&apos;t need twenty swing thoughts.
-                    You need <strong className="text-white">ONE clear fix</strong>. That&apos;s the One Clear Fix Method.
-                  </p>
+                  <Link href="/story">
+                    <GoldButton variant="secondary" size="md" className="w-full">
+                      Read The Full Story
+                    </GoldButton>
+                  </Link>
                 </CrystalCard>
               </CrystalCard>
             </ScrollReveal>
@@ -150,137 +154,39 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Resilience Story — AuroraBackground */}
+      {/* Story — long-form narrative lives on /story */}
       <section id="story" className="section-padding relative overflow-hidden">
         <AuroraBackground className="absolute inset-0" />
 
         <div className="section-container relative z-10">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-3xl mx-auto text-center">
             <ScrollReveal>
-              <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-center justify-center gap-3 mb-6">
                 <div className="w-8 h-[1px] bg-accent" />
                 <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">The Story</span>
+                <div className="w-8 h-[1px] bg-accent" />
               </div>
             </ScrollReveal>
             <ScrollReveal delay={100}>
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-8">
-                Five Brain Surgeries. <br />
-                <span className="accent-gradient-text">
-                  <BlurText text="One Unstoppable Mentality" speed={40} delay={300} />
-                </span>
+              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+                <span className="accent-gradient-text">One Clear Fix</span><br />
+                <span className="text-white">Came From Somewhere</span>
               </h2>
             </ScrollReveal>
-
             <ScrollReveal delay={200}>
-              <CrystalCard className="p-8 mb-8 bg-black/60" hover="glow">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-2 space-y-6">
-                    <p className="text-lg text-gray-300 leading-relaxed font-inter">
-                      In 2009, my life changed forever. Diagnosed with epilepsy that required five brain surgeries,
-                      I spent more time in hospitals than on golf courses.
-                    </p>
-                    <p className="text-lg text-gray-300 leading-relaxed font-inter">
-                      Doctors gave me a 50/50 chance of returning to normal life. I was told to expect
-                      memory problems, seizures, and a life limited by fear.
-                    </p>
-                    <p className="text-lg text-gray-300 leading-relaxed font-inter">
-                      But I had a golf club in my hand and a fire in my belly.
-                    </p>
-
-                    <h3 className="text-2xl font-playfair font-bold mb-4 text-accent mt-8">The Epilepsy Journey</h3>
-                    <div className="space-y-4">
-                      {[
-                        { num: "1", title: "Diagnosis", desc: "2009 — The beginning of my journey" },
-                        { num: "2", title: "First Brain Surgery", desc: "6 months later — To remove the seizure focus" },
-                        { num: "3", title: "The Recovery", desc: "Years of rehabilitation, learning to walk, talk, think again" },
-                        { num: "4", title: "Return to Golf", desc: "Back on the course, determined to prove I still belonged" },
-                        { num: "5", title: "Life Returns", desc: "Living with epilepsy, but not defined by it" },
-                      ].map((item) => (
-                        <div key={item.num} className="flex gap-4">
-                          <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent flex-shrink-0 text-sm font-bold font-inter">
-                            {item.num}
-                          </div>
-                          <div>
-                            <h4 className="text-lg font-bold font-playfair text-white">{item.title}</h4>
-                            <p className="text-sm text-gray-500 font-inter">{item.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <h3 className="text-2xl font-playfair font-bold mt-8 mb-4 text-accent">What I Learned</h3>
-                    <p className="text-gray-400 mb-6 leading-relaxed font-inter">
-                      These experiences taught me something profound about resilience:
-                    </p>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                      <CrystalCard variant="gold" className="p-4">
-                        <h4 className="font-bold text-accent mb-2 font-playfair">Progress beats Perfection</h4>
-                        <p className="text-sm text-gray-500 font-inter">Recovery happens one day, one exercise, one victory at a time</p>
-                      </CrystalCard>
-                      <CrystalCard variant="gold" className="p-4">
-                        <h4 className="font-bold text-accent mb-2 font-playfair">Focus on What Matters</h4>
-                        <p className="text-sm text-gray-500 font-inter">Filter out the noise. One clear fix, not twenty thoughts</p>
-                      </CrystalCard>
-                      <CrystalCard variant="gold" className="p-4">
-                        <h4 className="font-bold text-accent mb-2 font-playfair">Mental Toughness Matters</h4>
-                        <p className="text-sm text-gray-500 font-inter">Facing brain surgery 5 times teaches you about adversity</p>
-                      </CrystalCard>
-                      <CrystalCard variant="gold" className="p-4">
-                        <h4 className="font-bold text-accent mb-2 font-playfair">Resilience Is Learnable</h4>
-                        <p className="text-sm text-gray-500 font-inter">You can build the mental toughness to succeed</p>
-                      </CrystalCard>
-                    </div>
-
-                    <p className="text-lg text-gray-300 leading-relaxed font-inter">
-                      Today, I bring that same resilience to every coaching session. Your slice doesn&apos;t
-                      scare me. Your swing thoughts don&apos;t overwhelm me. I know what real adversity looks like.
-                    </p>
-                  </div>
-
-                  <div className="md:col-span-1">
-                    <CrystalCard className="p-6 bg-black/40">
-                      <h4 className="text-xl font-playfair font-bold mb-4 text-white">My Journey Timeline</h4>
-                      <div className="space-y-4">
-                        {[
-                          { year: "2009", title: "Diagnosis", desc: "Epilepsy treatment begins" },
-                          { year: "2010", title: "First Surgery", desc: "Brain surgery #1" },
-                          { year: "2011-2014", title: "Recovery", desc: "4 more brain surgeries, rehabilitation" },
-                          { year: "2015", title: "Back to Golf", desc: "Returned to the course I love" },
-                          { year: "2016-Present", title: "Coaching Career", desc: "50+ Tour pros, Titleist, Leeds Head Coach" },
-                        ].map((item) => (
-                          <div key={item.year} className="flex gap-3">
-                            <span className="text-accent font-bold text-sm font-inter">{item.year}</span>
-                            <div>
-                              <p className="font-semibold text-sm text-white font-inter">{item.title}</p>
-                              <p className="text-xs text-gray-500 font-inter">{item.desc}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CrystalCard>
-                  </div>
-                </div>
-              </CrystalCard>
+              <p className="text-lg md:text-xl text-gray-400 leading-relaxed font-inter mb-10">
+                The method did not come from a manual. It came from rebuilding a life and a swing
+                one day, one thing at a time — and then coaching other golfers the same way.
+                The full story has its own page now, alongside the events I&apos;m bringing to Leeds next year.
+              </p>
             </ScrollReveal>
-
             <ScrollReveal delay={300}>
-              <CrystalCard variant="gold" className="p-8 text-center mt-8">
-                <h3 className="text-2xl font-playfair font-bold mb-4 text-accent">This Is Why I Coach Differently</h3>
-                <p className="text-lg text-gray-300 italic font-inter">
-                  &ldquo;I know what real adversity looks like. Your golf struggles? They don&apos;t scare me.
-                  I&apos;ve faced brain surgery five times. If I can overcome that, you can overcome your slice.&rdquo;
-                </p>
-              </CrystalCard>
-            </ScrollReveal>
-
-            <div className="mt-8 text-center">
-              <Link href="/contact#booking">
+              <Link href="/story">
                 <GoldButton variant="primary" size="lg" pulse>
-                  Book A Session
+                  Read The Full Story
                 </GoldButton>
               </Link>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -304,56 +210,64 @@ export default function AboutPage() {
             <ScrollReveal className="h-full">
               <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
                 <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">01</span>
-                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Titleist Ambassador</h3>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">PGA Professional</h3>
                 <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
-                  Equipment expert and fitting specialist for one of golf&apos;s most prestigious brands.
+                  Certified by the Professional Golfers&apos; Association, University of Birmingham graduate.
                 </p>
-                <p className="text-sm text-accent mt-auto font-inter">Trust fitter for 50+ European Tour pros</p>
+                <p className="text-sm text-accent mt-auto font-inter">Coaching in person at Oulton Hall Academy</p>
               </CrystalCard>
             </ScrollReveal>
 
             <ScrollReveal delay={100} className="h-full">
               <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
                 <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">02</span>
-                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">PGA Professional</h3>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Oulton Hall Academy</h3>
                 <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
-                  Certified by the Professional Golfers&apos; Association, University of Birmingham graduate.
+                  Head of Academy at my home venue in Leeds — TrackMan data, high-speed video and
+                  indoor and outdoor hitting areas.
                 </p>
-                <p className="text-sm text-accent mt-auto font-inter">Taught at The Belfry, Oulton Hall</p>
+                <p className="text-sm text-accent mt-auto font-inter">Lessons, fittings and events all happen here</p>
               </CrystalCard>
             </ScrollReveal>
 
             <ScrollReveal delay={200} className="h-full">
               <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
                 <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">03</span>
-                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Leeds &amp; District Union Head Coach</h3>
+                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Equipment Expert</h3>
                 <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
-                  Appointed head coach for the Leeds &amp; District Union, training the next generation of golfers.
+                  TrackMan-certified club fitting — driver, fairway woods, hybrids, irons, wedges and putter,
+                  matched to your swing rather than a size chart.
                 </p>
-                <p className="text-sm text-accent mt-auto font-inter">Former Head Pro at Moor Allerton &amp; Howley Hall</p>
+                <p className="text-sm text-accent mt-auto font-inter">
+                  <Link href="/custom-fitting" className="hover:text-accent-light transition-colors">
+                    See the Custom Fitting page
+                  </Link>
+                </p>
               </CrystalCard>
             </ScrollReveal>
 
             <ScrollReveal delay={100} className="h-full">
               <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
                 <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">04</span>
-                <h3 className="text-2xl font-playfair font-bold mb-3 text-white">50+ European Tour Pros Fitted</h3>
-                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
-                  Trust from 50+ European Tour professionals who know the difference between good and great fitting.
-                </p>
-                <p className="text-sm text-accent mt-auto font-inter">Trackman-certified equipment analysis</p>
-              </CrystalCard>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200} className="h-full">
-              <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
-                <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">05</span>
                 <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Published Writer</h3>
-                <p className="text-base text-gray-400 leading-relaxed font-inter">
+                <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Featured in Today&apos;s Golfer, National Club Golfer, and golf tip videos for Golfshake.com
                 </p>
               </CrystalCard>
             </ScrollReveal>
+
+            {PROS_CLAIM_ENABLED && (
+              <ScrollReveal delay={200} className="h-full">
+                <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
+                  <span className="text-sm font-playfair font-bold text-accent/70 tracking-widest mb-4">05</span>
+                  <h3 className="text-2xl font-playfair font-bold mb-3 text-white">50+ European Tour Pros Fitted</h3>
+                  <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
+                    Trust from 50+ European Tour professionals who know the difference between good and great fitting.
+                  </p>
+                  <p className="text-sm text-accent mt-auto font-inter">TrackMan-certified equipment analysis</p>
+                </CrystalCard>
+              </ScrollReveal>
+            )}
 
             <ScrollReveal delay={300} className="h-full">
               <CrystalCard className="p-7 h-full flex flex-col" hover="glow">
@@ -362,20 +276,31 @@ export default function AboutPage() {
                 <p className="text-base text-gray-400 leading-relaxed mb-3 font-inter">
                   Modern teaching methods from tee to green.
                 </p>
-                <p className="text-sm text-accent mt-auto font-inter">Session by Session Tuition available</p>
+                <p className="text-sm text-accent mt-auto font-inter">Session by session tuition available</p>
               </CrystalCard>
             </ScrollReveal>
           </div>
 
           <ScrollReveal>
-            <CrystalCard variant="gold" className="mt-12 p-8 text-center" hover="glow">
-              <h3 className="text-2xl font-playfair font-bold mb-4 text-accent">Why Tour Pros Trust Me</h3>
-              <p className="text-gray-400 max-w-2xl mx-auto leading-relaxed font-inter">
-                European Tour professionals know that equipment is everything. When they trust me with their clubs,
-                it&apos;s because I deliver the same precision, attention to detail, and results that they expect.
+            <CrystalCard variant="gold" className="mt-10 p-6 text-center" hover="glow">
+              <p className="text-sm text-accent font-bold font-inter tracking-wider uppercase mb-3">Previously</p>
+              <p className="text-gray-400 font-inter leading-relaxed">
+                The Belfry · Moor Allerton &amp; Howley Hall · Leeds &amp; District Union Head Coach
               </p>
             </CrystalCard>
           </ScrollReveal>
+
+          {PROS_CLAIM_ENABLED && (
+            <ScrollReveal>
+              <CrystalCard variant="gold" className="mt-12 p-8 text-center" hover="glow">
+                <h3 className="text-2xl font-playfair font-bold mb-4 text-accent">Why Tour Pros Trust Me</h3>
+                <p className="text-gray-400 max-w-2xl mx-auto leading-relaxed font-inter">
+                  European Tour professionals know that equipment is everything. When they trust me with their clubs,
+                  it&apos;s because I deliver the same precision, attention to detail, and results that they expect.
+                </p>
+              </CrystalCard>
+            </ScrollReveal>
+          )}
         </div>
       </section>
 
@@ -390,17 +315,16 @@ export default function AboutPage() {
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed font-inter">
-              That&apos;s my coaching philosophy. That&apos;s my process. That&apos;s exactly how I got 50+ European Tour
+              That&apos;s my coaching philosophy. That&apos;s my process. That&apos;s exactly how one clear fix at a time
+              turns into a better game.
               professionals to trust me with their game.
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact#booking">
-              <GoldButton variant="primary" size="lg" pulse>
+            <GoldButton variant="primary" size="lg" pulse href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
                 Book Your Session
               </GoldButton>
-            </Link>
-            <Link href="/about#story">
+            <Link href="/story">
               <GoldButton variant="glass" size="lg">
                 Read My Story
               </GoldButton>

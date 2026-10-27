@@ -5,6 +5,8 @@ import BlurText from "@/components/BlurText";
 import GoldButton from "@/components/GoldButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import AuroraBackground from "@/components/AuroraBackground";
+import { BOOKING } from "@/lib/booking";
+import { PROS_CLAIM_ENABLED } from "@/lib/site-flags";
 
 export default function LessonsPage() {
   return (
@@ -60,7 +62,9 @@ export default function LessonsPage() {
                   <div className="text-2xl mb-3 text-accent font-playfair font-bold">01</div>
                   <h3 className="font-bold text-accent mb-2 font-playfair">Proven</h3>
                   <p className="text-sm text-gray-400 font-inter">
-                    50+ European Tour professionals have trusted me with their games
+                    {PROS_CLAIM_ENABLED
+                      ? "50+ European Tour professionals have trusted me with their games"
+                      : "Coaching built on Trackman data, not guesswork"}
                   </p>
                 </div>
                 <div className="text-center">
@@ -81,8 +85,8 @@ export default function LessonsPage() {
 
               <CrystalCard variant="gold" className="p-6">
                 <p className="text-gray-300 italic font-inter">
-                  &ldquo;I&apos;ve spent my entire career helping golfers improve — from 50+ European Tour pros
-                  to absolute beginners. My goal is always the same: <strong>one clear fix, one victory at a time</strong>.&rdquo;
+                  &ldquo;I&apos;ve spent my entire career helping golfers improve — from absolute beginners
+                  to club players. My goal is always the same: <strong>one clear fix, one victory at a time</strong>.&rdquo;
                 </p>
                 <p className="text-accent mt-2 font-bold font-playfair">— James Whitaker, PGA</p>
               </CrystalCard>
@@ -91,11 +95,11 @@ export default function LessonsPage() {
         </div>
       </section>
 
-      {/* Pricing Table */}
+      {/* Every Session Includes */}
       <section className="section-padding bg-surface">
         <div className="section-container max-w-4xl mx-auto">
           <div className="section-header">
-            <h2 className="section-title font-playfair">Clear Pricing, No Surprises</h2>
+            <h2 className="section-title font-playfair">Every Session Includes</h2>
             <p className="section-subtitle font-inter">
               Professional coaching from a PGA certified coach
             </p>
@@ -103,68 +107,37 @@ export default function LessonsPage() {
 
           <ScrollReveal>
             <CrystalCard variant="gold" className="p-8" hover="glow">
-              <h3 className="text-2xl font-playfair font-bold mb-6 text-accent">All Pricing Includes</h3>
-              <div className="mb-8">
-                <ul className="space-y-2 text-sm text-gray-400 font-inter">
-                  <li>✓ Trackman-powered analysis</li>
-                  <li>✓ One clear fix teaching method</li>
-                  <li>✓ Personal practice plan</li>
-                  <li>✓ 48-hour turnaround on online coaching</li>
-                  <li>✓ Follow-up support</li>
-                </ul>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="border-b border-accent/30">
-                      <th className="py-4 text-accent font-bold font-playfair">Service</th>
-                      <th className="py-4 text-accent font-bold text-right font-playfair">Price</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-gray-400 font-inter">
-                    <tr className="border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                      <td className="py-4 text-white">Individual Tuition (per hour)</td>
-                      <td className="py-4 text-right font-bold text-accent">£50</td>
-                    </tr>
-                    <tr className="border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                      <td className="py-4 text-white">Half Hour Tuition</td>
-                      <td className="py-4 text-right font-bold text-accent">£25</td>
-                    </tr>
-                    <tr className="border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                      <td className="py-4 text-white">3 hrs or 6 x 1/2 hour</td>
-                      <td className="py-4 text-right font-bold text-accent">£120</td>
-                    </tr>
-                    <tr className="border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                      <td className="py-4 text-white">10 hrs tuition</td>
-                      <td className="py-4 text-right font-bold text-accent">£360</td>
-                    </tr>
-                    <tr className="border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                      <td className="py-4 text-white">Custom Fitting</td>
-                      <td className="py-4 text-right font-bold text-accent">FREE</td>
-                    </tr>
-                    <tr className="border-b border-white/[0.05] hover:bg-white/[0.03] transition-colors">
-                      <td className="py-4 text-white">Playing Lesson (on course management)</td>
-                      <td className="py-4 text-right font-bold text-accent">£120</td>
-                    </tr>
-                    <tr>
-                      <td className="py-4 text-white">Online Coaching Session</td>
-                      <td className="py-4 text-right font-bold text-accent">£50 per lesson</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <h3 className="text-2xl font-playfair font-bold mb-6 text-accent">What Every Session Includes</h3>
+              <ul className="space-y-2 text-sm text-gray-400 font-inter">
+                <li>✓ Trackman-powered analysis</li>
+                <li>✓ One clear fix teaching method</li>
+                <li>✓ Personal practice plan</li>
+                <li>✓ 48-hour turnaround on online coaching</li>
+                <li>✓ Follow-up support</li>
+              </ul>
 
               <p className="text-sm text-gray-500 mt-6 italic font-inter">
                 * Group booking available. All sessions include your One Clear Fix.
               </p>
+
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <GoldButton variant="primary" size="md" className="w-full" href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
+                    Book In Person
+                  </GoldButton>
+                <GoldButton variant="secondary" size="md" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
+                    Book Custom Fitting
+                  </GoldButton>
+                <GoldButton variant="glass" size="md" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
+                    Book Online Lesson
+                  </GoldButton>
+              </div>
             </CrystalCard>
           </ScrollReveal>
         </div>
       </section>
 
       {/* In-Person Coaching */}
-      <section className="section-padding bg-black">
+      <section id="inperson" className="section-padding bg-black">
         <div className="section-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             <ScrollReveal direction="left">
@@ -173,7 +146,7 @@ export default function LessonsPage() {
                   <div className="w-8 h-[1px] bg-accent" />
                   <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">In-Person Coaching</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
                   Fix Your Swing <br />
                   <span className="text-accent">In One Session</span>
                 </h2>
@@ -215,64 +188,32 @@ export default function LessonsPage() {
 
             <ScrollReveal direction="right" delay={100}>
               <CrystalCard variant="gold" className="p-8" hover="glow">
-                <h3 className="text-2xl font-playfair font-bold mb-6 text-white">Session Packages</h3>
+                <h3 className="text-2xl font-playfair font-bold mb-6 text-white">Book Your Session</h3>
+
+                <p className="text-gray-400 mb-8 leading-relaxed font-inter">
+                  Book straight into my live diary. 60-minute and 30-minute lessons are both
+                  available, and you pick the slot that suits you.
+                </p>
 
                 <div className="space-y-4 mb-8">
-                  <div className="flex items-center justify-between p-4 bg-white/[0.02] rounded-xl border border-white/[0.08] hover:border-accent/30 transition-colors">
-                    <div>
-                      <h4 className="text-xl font-bold text-white font-playfair">Individual Tuition</h4>
-                      <p className="text-sm text-gray-500 font-inter">Hourly session with Trackman analysis</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-accent">£50</div>
-                      <div className="text-sm text-gray-500 font-inter">60 minutes</div>
-                    </div>
+                  <div className="p-4 bg-accent/10 rounded-xl border border-accent/30">
+                    <h4 className="text-xl font-bold text-accent font-playfair">Individual Tuition</h4>
+                    <p className="text-sm text-gray-400 font-inter">Hourly session with Trackman analysis</p>
                   </div>
-
-                  <div className="flex items-center justify-between p-4 bg-accent/10 rounded-xl border border-accent/30 hover:border-accent/50 transition-colors transform hover:scale-[1.01] shadow-lg shadow-accent/5 relative">
-                    <div className="absolute -top-3 right-4">
-                      <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">
-                        Most Popular
-                      </span>
-                    </div>
-                    <div>
-                      <h4 className="text-xl font-bold text-accent font-playfair">3-Hour Package</h4>
-                      <p className="text-sm text-gray-400 font-inter">Best value — 3 hours or 6 x 30min sessions</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-white">£120</div>
-                      <div className="text-sm text-gray-500 font-inter">180 minutes total</div>
-                      <div className="text-xs text-accent-light font-semibold mt-1">
-                        Save £30 (20% off)
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-white/[0.02] rounded-xl border border-white/[0.08] hover:border-accent/30 transition-colors">
-                    <div>
-                      <h4 className="text-xl font-bold text-white font-playfair">10-Hour Package</h4>
-                      <p className="text-sm text-gray-500 font-inter">Complete transformation — comprehensive coaching</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-accent">£360</div>
-                      <div className="text-sm text-gray-500 font-inter">600 minutes total</div>
-                      <div className="text-xs text-accent-light font-semibold mt-1">
-                        Save £140 (28% off)
-                      </div>
-                    </div>
+                  <div className="p-4 bg-white/[0.02] rounded-xl border border-white/[0.08]">
+                    <h4 className="text-xl font-bold text-white font-playfair">Half Hour Tuition</h4>
+                    <p className="text-sm text-gray-500 font-inter">A focused half hour when you want one change, fast</p>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <Link href="/contact#booking">
-                    <GoldButton variant="primary" size="lg" className="w-full">
-                      Book Your Session
+                  <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
+                      Book In Person Lesson
                     </GoldButton>
-                  </Link>
                 </div>
 
                 <p className="text-center text-sm text-gray-600 mt-4 font-inter">
-                  *Free swing assessment with any package booking
+                  *Free swing assessment with any booking
                 </p>
               </CrystalCard>
             </ScrollReveal>
@@ -281,7 +222,7 @@ export default function LessonsPage() {
       </section>
 
       {/* Online Coaching */}
-      <section className="section-padding bg-surface">
+      <section id="online" className="section-padding bg-surface">
         <div className="section-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             <ScrollReveal direction="left" className="order-2 lg:order-1">
@@ -290,7 +231,7 @@ export default function LessonsPage() {
                   <div className="w-8 h-[1px] bg-accent" />
                   <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Online Coaching</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
                   Professional Coaching <br />
                   <span className="text-accent">Anywhere You Are</span>
                 </h2>
@@ -319,19 +260,17 @@ export default function LessonsPage() {
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <Link href="/contact#online">
-                    <GoldButton variant="secondary" size="lg" className="w-full">
-                      Try Online Coaching
+                  <GoldButton variant="secondary" size="lg" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
+                      Book Online Lesson
                     </GoldButton>
-                  </Link>
                 </div>
               </CrystalCard>
             </ScrollReveal>
 
             <ScrollReveal direction="right" delay={200} className="order-1 lg:order-2">
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
-                Online Coaching <br />
-                <span className="text-accent">Packages</span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
+                Online Coaching, <br />
+                <span className="text-accent">Your Way</span>
               </h2>
               <p className="text-xl text-gray-400 mb-8 leading-relaxed font-inter">
                 Perfect for golfers who can&apos;t travel or want flexible coaching from anywhere.
@@ -340,51 +279,17 @@ export default function LessonsPage() {
 
               <div className="space-y-4">
                 <CrystalCard className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-xl font-bold text-white font-playfair">Online Coaching Session</h4>
-                      <p className="text-sm text-gray-500 font-inter">One clear fix, delivered via video</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-accent">£50</div>
-                      <div className="text-sm text-gray-500 font-inter">48-hour turnaround</div>
-                    </div>
-                  </div>
+                  <h4 className="text-xl font-bold text-white font-playfair">Online Coaching Session</h4>
+                  <p className="text-sm text-gray-500 font-inter">
+                    One clear fix, delivered via video. 48-hour turnaround.
+                  </p>
                 </CrystalCard>
 
-                <CrystalCard variant="gold" className="p-6 relative" hover="glow">
-                  {/* CONFIRM WITH JAMES: monthly subscription £250/month & 3-month £675 package are NOT in the scraped pricing (which only lists Online £50/lesson). Confirm before launch. */}
-                  <div className="absolute -top-3 right-6">
-                    <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">
-                      Best Value
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-xl font-bold text-accent font-playfair">Monthly Subscription</h4>
-                      <p className="text-sm text-gray-500 font-inter">5 analyses per month, priority response</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-white">£250</div>
-                      <div className="text-sm text-gray-500 font-inter">per month</div>
-                    </div>
-                  </div>
-                </CrystalCard>
-
-                <CrystalCard className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-xl font-bold text-white font-playfair">3-Month Package</h4>
-                      <p className="text-sm text-gray-500 font-inter">15 analyses, ongoing support, progress tracking</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-accent">£675</div>
-                      <div className="text-sm text-gray-500 font-inter">15 analyses total</div>
-                      <div className="text-xs text-accent-light font-semibold mt-1">
-                        Save £75 (10% off)
-                      </div>
-                    </div>
-                  </div>
+                <CrystalCard variant="gold" className="p-6" hover="glow">
+                  <h4 className="text-xl font-bold text-accent font-playfair">Ongoing Support</h4>
+                  <p className="text-sm text-gray-500 font-inter">
+                    Practice plans and follow-up support between sessions, so the fix sticks.
+                  </p>
                 </CrystalCard>
               </div>
 
@@ -399,7 +304,7 @@ export default function LessonsPage() {
       </section>
 
       {/* Free Custom Fitting — segmented lead magnet */}
-      <section className="section-padding bg-accent relative overflow-hidden">
+      <section id="fitting" className="section-padding bg-accent relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-15"
           style={{
@@ -414,7 +319,7 @@ export default function LessonsPage() {
               </span>
             </ScrollReveal>
             <ScrollReveal delay={100}>
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6 text-white">
                 Your Fitting Is Free.
               </h2>
             </ScrollReveal>
@@ -447,11 +352,9 @@ export default function LessonsPage() {
               </div>
             </ScrollReveal>
             <ScrollReveal delay={400}>
-              <Link href="/contact#fitting">
-                <GoldButton variant="primary" size="lg" pulse className="bg-black text-accent hover:bg-black/80">
+              <GoldButton variant="primary" size="lg" pulse className="bg-black text-accent hover:bg-black/80" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
                   Book Your Free Fitting
                 </GoldButton>
-              </Link>
             </ScrollReveal>
           </div>
         </div>
@@ -467,12 +370,14 @@ export default function LessonsPage() {
                   <div className="w-8 h-[1px] bg-accent" />
                   <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Custom Fitting</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+                <h2 className="text-3xl sm:text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
                   The Same Fitting <br />
                   <span className="text-accent">The Pros Get</span>
                 </h2>
                 <p className="text-xl text-gray-400 mb-8 leading-relaxed font-inter">
-                  50+ European Tour pros trust me with their clubs. Now it&apos;s your turn.
+                  {PROS_CLAIM_ENABLED
+                    ? "50+ European Tour pros trust me with their clubs. Now it's your turn."
+                    : "Now it's your turn."}
                   <br /><br />
                   I&apos;m a Titleist Certified Fitter with Trackman-certified equipment and
                   years of experience helping golfers of all levels find the perfect equipment.
@@ -481,7 +386,7 @@ export default function LessonsPage() {
                 <div className="space-y-4 mb-8">
                   {[
                     { title: "Trackman-Certified", desc: "Data-driven fitting with the industry standard" },
-                    { title: "Titleist Ambassador", desc: "Official fitting partner for Titleist and FootJoy" },
+                    { title: "Titleist Fitting", desc: "Fitting background with Titleist and FootJoy" },
                     { title: "Complete Equipment Analysis", desc: "Driver, fairway woods, hybrids, irons, wedges, putter" },
                     { title: "Fitness Integration", desc: "How your body affects your equipment needs" },
                   ].map((item) => (
@@ -501,24 +406,25 @@ export default function LessonsPage() {
 
             <ScrollReveal direction="right" delay={100}>
               <CrystalCard variant="gold" className="p-8" hover="glow">
-                <h3 className="text-2xl font-playfair font-bold mb-6 text-white">Fitting Services</h3>
+                <h3 className="text-2xl font-playfair font-bold mb-6 text-white">What A Fitting Covers</h3>
 
-                <div className="space-y-4 mb-8">
-                  {/* CONFIRM WITH JAMES: fitted-tier pricing below conflicts with scraped "Custom fitting FREE" figure. If fitting is free when clubs are purchased through James, these per-tier prices may be legacy. Confirm before launch. */}
+                <div className="space-y-3 mb-8">
                   {[
-                    { title: "Full Bag Fitting", price: "£250", desc: "Complete equipment analysis and fitting for driver, fairway woods, hybrids, irons, wedges, and putter.", duration: "2-2.5 hours" },
-                    { title: "Driver & Fairway Fitting", price: "£150", desc: "Professional fitting for driver and fairway woods/hybrids to maximize distance and accuracy.", duration: "1-1.5 hours" },
-                    { title: "Iron Fitting", price: "£120", desc: "Complete iron fitting including shaft selection, flex, and lofts to optimize your distance gapping.", duration: "1 hour" },
-                    { title: "Wedge & Putter Fitting", price: "£100", desc: "Professional fitting for wedges (loft, bounce, lies) and putters (length, lie, loft, grip) to improve your short game.", duration: "45 minutes" },
+                    { title: "Length", desc: "Total club length and how it sits at address" },
+                    { title: "Lie", desc: "How the club sits when you address the ball" },
+                    { title: "Loft", desc: "Loft matched to your speed and launch" },
+                    { title: "Shaft Flex & Weight", desc: "Matched to your tempo and strength" },
+                    { title: "Grip", desc: "Size and feel that suits your hands" },
                   ].map((item) => (
-                    <CrystalCard key={item.title} className="p-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="text-lg font-bold text-white font-playfair">{item.title}</h4>
-                        <span className="text-xl font-bold text-accent">{item.price}</span>
+                    <div key={item.title} className="flex items-start gap-4">
+                      <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center text-accent flex-shrink-0 text-sm font-bold">
+                        ✓
                       </div>
-                      <p className="text-sm text-gray-500 mb-2 font-inter">{item.desc}</p>
-                      <div className="text-xs text-gray-600 font-inter">Duration: {item.duration}</div>
-                    </CrystalCard>
+                      <div>
+                        <span className="font-semibold text-white font-playfair">{item.title}</span>
+                        <p className="text-sm text-gray-500 font-inter">{item.desc}</p>
+                      </div>
+                    </div>
                   ))}
                 </div>
 
@@ -530,9 +436,12 @@ export default function LessonsPage() {
                 </CrystalCard>
 
                 <div className="flex flex-col gap-3">
-                  <Link href="/contact#fitting">
-                    <GoldButton variant="primary" size="lg" className="w-full">
-                      Book Your Fitting
+                  <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
+                      Book Custom Fitting
+                    </GoldButton>
+                  <Link href="/custom-fitting">
+                    <GoldButton variant="secondary" size="md" className="w-full">
+                      See The Custom Fitting Page
                     </GoldButton>
                   </Link>
                 </div>
@@ -543,7 +452,7 @@ export default function LessonsPage() {
       </section>
 
       {/* Playing Lessons */}
-      <section className="section-padding bg-surface">
+      <section id="playing" className="section-padding bg-surface">
         <div className="section-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
             <ScrollReveal direction="left" className="order-2 lg:order-1">
@@ -552,7 +461,7 @@ export default function LessonsPage() {
                   <div className="w-8 h-[1px] bg-accent" />
                   <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Playing Lessons</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
                   Learn On The <br />
                   <span className="text-accent">Course</span>
                 </h2>
@@ -579,10 +488,6 @@ export default function LessonsPage() {
                   ))}
                 </div>
 
-                <div className="bg-accent/10 rounded-lg p-4 text-center mb-6 border border-accent/20">
-                  <span className="text-2xl font-bold text-accent">£120</span>
-                  <span className="text-gray-500 ml-3 font-inter">per round</span>
-                </div>
 
                 <div className="flex flex-col gap-3">
                   <Link href="/contact#playing">
@@ -595,7 +500,7 @@ export default function LessonsPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="right" delay={200} className="order-1 lg:order-2">
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
                 Going From <br />
                 <span className="text-accent">Range to Course</span>
               </h2>
@@ -642,9 +547,9 @@ export default function LessonsPage() {
 
           <div className="space-y-4">
             {[
-              { q: "Do I need to be a low handicap?", a: "Not at all! I coach golfers of all abilities — from beginners to 50+ European Tour professionals. My One Clear Fix Method works for everyone." },
-              { q: "How quickly will I see improvement?", a: "Most golfers feel improvement after just one session. The key is applying the one clear fix consistently in practice. With regular sessions, you'll see measurable progress in your game." },
-              { q: "Do you offer group lessons?", a: "Yes! I offer group lessons for clubs, societies, and corporate events. Please contact me for pricing and availability." },
+              { q: "Do I need to be a low handicap?", a: PROS_CLAIM_ENABLED ? "Not at all! I coach golfers of all abilities — from beginners to 50+ European Tour professionals. My One Clear Fix Method works for everyone." : "Not at all! I coach golfers of all abilities — from complete beginners to club players. My One Clear Fix Method works for everyone." },
+              { q: "How quickly will I see improvement?", a: "Most golfers feel a difference sooner than they expect. The key is applying the one clear fix consistently in practice — with regular sessions that becomes measurable progress in your game." },
+              { q: "Do you offer group lessons?", a: "Yes! I offer group lessons for clubs, societies, and corporate events. Please contact me for availability." },
               { q: "Where are in-person lessons held?", a: "Lessons are held at my private coaching facility in Leeds. I have both indoor and outdoor hitting areas with Trackman, high-speed cameras, and all the technology for comprehensive analysis." },
               { q: "What should I bring to my first lesson?", a: "Just your clubs, golf balls, and comfort. I'll provide everything else — including Trackman data, video analysis, and the One clear fix you need." },
               { q: "Can you help with mental game challenges?", a: "Absolutely. My epilepsy journey and recovery gave me unique insight into mental toughness and resilience. I incorporate mental game strategies into every coaching plan." },
@@ -679,11 +584,9 @@ export default function LessonsPage() {
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact#booking">
-              <GoldButton variant="primary" size="lg" pulse>
-                Book A Session
+            <GoldButton variant="primary" size="lg" pulse href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
+                Book In Person Lesson
               </GoldButton>
-            </Link>
             <Link href="/contact#consultation">
               <GoldButton variant="glass" size="lg">
                 Free Consultation

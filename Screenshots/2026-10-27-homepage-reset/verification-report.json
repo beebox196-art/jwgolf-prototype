@@ -1,0 +1,418 @@
+[
+  {
+    "route": "/",
+    "width": 390,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/home-390.png",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/lessons",
+    "width": 390,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/lessons-390.png",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/custom-fitting",
+    "width": 390,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/custom-fitting-390.png",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/story",
+    "width": 390,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/story-390.png",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/about",
+    "width": 390,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/about-390.png",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/contact",
+    "width": 390,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/contact-390.png",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/home-768.png",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/lessons",
+    "width": 768,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/lessons-768.png",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/custom-fitting",
+    "width": 768,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/custom-fitting-768.png",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/story",
+    "width": 768,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/story-768.png",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/about",
+    "width": 768,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/about-768.png",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/contact",
+    "width": 768,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/contact-768.png",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/",
+    "width": 1280,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/home-1280.png",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/lessons",
+    "width": 1280,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/lessons-1280.png",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/custom-fitting",
+    "width": 1280,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/custom-fitting-1280.png",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/story",
+    "width": 1280,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/story-1280.png",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/about",
+    "width": 1280,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/about-1280.png",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/contact",
+    "width": 1280,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/contact-1280.png",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/home-1440.png",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/lessons",
+    "width": 1440,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/lessons-1440.png",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/custom-fitting",
+    "width": 1440,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/custom-fitting-1440.png",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book Custom Fitting",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/story",
+    "width": 1440,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/story-1440.png",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": true,
+      "tag": "a",
+      "text": "Book In Person Lesson",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(217, 192, 138)"
+    }
+  },
+  {
+    "route": "/about",
+    "width": 1440,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/about-1440.png",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  },
+  {
+    "route": "/contact",
+    "width": 1440,
+    "file": "/Users/openclaw/Projects/JWGolf-Prototype/Screenshots/2026-10-27-homepage-reset/contact-1440.png",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canScrollX": 0,
+    "overlaps": [],
+    "overlapCount": 0,
+    "focus": {
+      "found": false
+    }
+  }
+]

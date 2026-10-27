@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import InstagramIcon from "@/components/InstagramIcon";
 import StructuredData from "@/components/StructuredData";
+import { BOOKING } from "@/lib/booking";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,7 +26,7 @@ interface RootLayoutProps {
 
 export const metadata: Metadata = {
   title: "One Clear Fix Golf Coaching | James Whitaker PGA",
-  description: "Premium golf coaching with James Whitaker, PGA Professional. Titleist Ambassador, 50+ Tour Pros fitted, Leeds & District Head Coach. The Resilient Coach.",
+  description: "PGA Professional golf coaching at Oulton Hall Academy, Leeds. One-to-one lessons, online coaching and custom club fitting.",
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {
@@ -61,11 +62,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 <Link href="/" className="nav-link font-inter text-sm">Home</Link>
                 <Link href="/about" className="nav-link font-inter text-sm">About</Link>
                 <Link href="/lessons" className="nav-link font-inter text-sm">Lessons</Link>
+                <Link href="/custom-fitting" className="nav-link font-inter text-sm">Custom Fit</Link>
                 <Link href="/contact" className="nav-link font-inter text-sm">Contact</Link>
               </div>
 
               {/* Direct contact — phone + Instagram + email in header on every page */}
-              <div className="hidden lg:flex items-center gap-7 text-sm font-inter text-gray-500">
+              <div className="hidden xl:flex items-center gap-7 text-sm font-inter text-gray-500">
                 <span className="h-5 w-[1px] bg-white/[0.08]" aria-hidden="true" />
                 <a
                   href="tel:07810647976"
@@ -98,7 +100,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 >
                   Call
                 </a>
-                <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2 text-sm">
+                <a href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2 text-sm">
                   Book Now
                 </a>
               </div>
@@ -112,7 +114,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   📱 Call
                 </a>
                 <a
-                  href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771"
+                  href={BOOKING.IN_PERSON}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary px-4 py-2 text-sm"
@@ -132,9 +134,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold text-white font-playfair">James Whitaker</h3>
                 <p className="text-gray-500 text-sm font-inter">
-                  PGA Professional · Titleist Ambassador
+                  PGA Professional
                   <br />
-                  Leeds &amp; District Union Head Coach
+                  Oulton Hall Academy, Leeds
                 </p>
                 <p className="text-gray-500 text-sm font-inter">
                   📧 <a href="mailto:james@jwgolf.co.uk" className="hover:text-accent transition-colors">james@jwgolf.co.uk</a>
@@ -167,7 +169,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/lessons#fitting" className="hover:text-white transition-colors">
+                    <Link href="/custom-fitting" className="hover:text-white transition-colors">
                       Custom Fitting
                     </Link>
                   </li>
@@ -187,8 +189,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about#story" className="hover:text-white transition-colors">
+                    <Link href="/story" className="hover:text-white transition-colors">
                       The Resilience Story
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/story#events" className="hover:text-white transition-colors">
+                      Events
                     </Link>
                   </li>
                   <li>

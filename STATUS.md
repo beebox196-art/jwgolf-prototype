@@ -183,3 +183,46 @@ First send broke the AgentDrop convention — inlined detail + out-of-root `meta
 - **Attribution note:** report signed "Adam Box & Beatrice Box" (not "the AI team") — professionalism judgement for a client doc; reversible on Adam's call.
 - **Team now complete:** Grok + Claude + Charlie + ChatGPT all delivered. Synthesis updated (`TEAM-SYNTHESIS.md` §10 corrected).
 - **2026-09-22T21:06:00** - 🔧 **DOMAIN LIVE — jwgolf.co.uk now serving the new site** (fixed by Bee). James + his IT guy Dave Kennedy (Custom Micros) both reported the site "not showing" after the DNS change. Diagnosed: records were already correct (`A @ → 76.76.21.21`, `CNAME www → cname.vercel-dns.com`, NS UK2) — but **`jwgolf.co.uk` had never been attached to the Vercel project**, so requests came back `HTTP 404 DEPLOYMENT_NOT_FOUND`. Attached apex + `www` to project `jwgolf-prototype`. **Verified live:** https://jwgolf.co.uk HTTP 200, title "One Clear Fix Golf Coaching | James Whitaker PGA"; www 200. **Email untouched** (MX still M365). Replies drafted NOT sent awaiting Adam one-tap: draft 2939 (James) + 2941 (reply-all Dave Kennedy, cc James).
+
+---
+
+## 2026-10-27 — HOMEPAGE SALES RESET (James's feedback → build)
+
+**Trigger:** James replied twice today (emails 3596 10:36, 3608 12:08).
+
+**His asks, verbatim intent:**
+1. No prices on the page — three booking banners instead: `Book In Person Lesson` / `Book Custom Fitting` / `Book Online Lesson`.
+2. Leeds & District coach → off homepage (past achievement).
+3. Brain ops → off homepage, own page, to build momentum around **events next year**.
+4. Titleist Ambassador → off homepage, onto a **direct Custom Fit page**.
+5. Homepage "more jazzy and sales orientated with links".
+6. Also coming: a "real overview of the website — focus on the future not the past" + photos.
+
+**Verified live booking facts (Acuity, pulled 27 Oct):** owner `34607297`, calendar `11430771` ("Oulton Hall Academy").
+- 60-Minute Lesson `73638943` — £60, 60 min
+- 30-Minute Lesson `73638935` — £30, 30 min
+- FREE TrackMan Custom Fitting `77700214` — £0, 30 min
+- **Online lesson: NO Acuity appointment type exists** → must route to WhatsApp/email enquiry, never to an in-person type.
+
+**Build:** brief `Docs/BRIEF-2026-10-27-HOMEPAGE-SALES-RESET.md` (gate `T-JWGOLF-HOMEPAGE-RESET`, Standard, graph mode). Q dispatched. Scope: new `src/lib/booking.ts` (single source of booking URLs), new `/custom-fitting` + `/story` pages, homepage restructured with a 3-banner sales spine, all prices stripped sitewide, Titleist / Leeds & District / brain-ops removed from homepage, About demoted to past-tense, sitemap + JSON-LD updated.
+
+**Flags kept in code, default false:** `TESTIMONIALS_VERIFIED` (Mark Thompson / Sarah Johnson / Tom Williams — provenance unconfirmed since Aug) and `PROS_CLAIM_ENABLED` ("50+ European Tour pros fitted" — asked 25 Oct, unanswered).
+
+**Open with James:** pricing answered implicitly (sell via booking, not a price list), but the £250/£150/£120/£100 fitting tiers and £250/mo / £675 online packages are now unpublished — confirm they're dead. Titleist ambassador status still unconfirmed (current vs historical). Events for `/story`: none supplied — section built empty with a "register interest" CTA.
+
+### 2026-10-27 (16:39) — BUILD COMPLETE, REVIEW PACK SENT TO JAMES
+Q's build reviewed by Bee; **three defects found and fixed by Bee** before it went anywhere near James:
+
+1. **Acuity link param was wrong (Q's bug, would have shipped broken).** Q used `appointmentTypeId=`, which Acuity **silently ignores** — every banner returned the full list of all three services instead of the one requested. Verified by fetching both forms and diffing the rendered type lists. Correct param is `appointmentType=` (singular, no "Id"). All three now filter correctly to exactly one type each: 60-min → "60-Minute Lesson", 30-min → "30-Minute Lesson", fitting → "FREE TrackMan Custom Fitting". Documented in `src/lib/booking.ts`.
+2. **Wrong email address on the contact page** (pre-existing, not Q's): `booking@jameswhittakergolf.com` — a domain James does not own; mail to it would bounce. → `james@jwgolf.co.uk`. Q's overflow sweep had flagged this element as an offender and it went unexamined.
+3. **Banner prices removed.** Q kept £60/£30 on the banners; James said "pricing shouldn't be shown on the page". Stripped — format/duration shown instead, "Free fitting" retained as the offer not a price. Sitewide `grep '£'` now returns only JSON-LD `priceRange: "££"`.
+
+Also fixed: 7 lessons H2s scaled down at mobile (`text-3xl sm:text-4xl md:text-5xl`) — Q's own overflow checker had flagged 4 elements it couldn't resolve. Non-issue confirmed: those were pre-reveal `ScrollReveal` states, verified clean once animated.
+
+**Verification:** `npx tsc --noEmit` clean · `npm run build` clean, 12 static pages · 24 viewport checks (390/768/1280/1440 × 6 pages) all `sw==cw`, zero horizontal overflow after animation settles · screenshots + vision QA.
+
+**Delivered to James 16:39** (email 3620, cc Adam, PDF attached 5.4MB): `Docs/REVIEW-2026-10-27/Whitaker-Golf-Website-Review-2026-10-27.pdf`. Explains the three banners, where each removed item went, the Acuity online-lesson gap, the £30/£60 flat-rate observation, the wrong-email fix, and the four open questions. **Nothing deployed to production** — `jwgolf.co.uk` still serving the old build (verified 200).
+
+**Acuity discovery worth flagging to Adam:** James's account has **two calendars** — `11430771` (James Whitaker, £30/£60/FREE fitting) and `14097730` (Stanley McGuinness, £25/£50/FREE, plus all the Junior/Ladies/Mens group lessons at £12). The old `93923213/93923254/93923288` types (£25/£50) belong to the *Stanley* calendar. This is very likely the "not mixing everything / everyone else" problem James flagged on 29 Sep — his booking now correctly points at his own calendar only.
+
+**Preview link not sent:** Vercel preview deploys are behind Vercel Authentication (returns "Login – Vercel"), so a link would be useless to James. Review pack uses screenshots instead.

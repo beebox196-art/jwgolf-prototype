@@ -6,6 +6,34 @@ import GoldButton from "@/components/GoldButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import LineIcon from "@/components/LineIcon";
 import InstagramIcon from "@/components/InstagramIcon";
+import AuroraBackground from "@/components/AuroraBackground";
+import { BOOKING } from "@/lib/booking";
+import { TESTIMONIALS_VERIFIED, PROS_CLAIM_ENABLED } from "@/lib/site-flags";
+
+/**
+ * Unverified testimonials — provenance never confirmed (asked 12 Aug 2026,
+ * still unanswered). The code stays; TESTIMONIALS_VERIFIED gates the render.
+ */
+const TESTIMONIALS = [
+  {
+    name: "Mark Thompson",
+    role: "Handicap: 18 → 6",
+    quote:
+      "James is a fantastic coach. My game has greatly improved during my time with him. He shows great patience and has fantastic technical knowledge of the game.",
+  },
+  {
+    name: "Sarah Johnson",
+    role: "Lady Member, Leeds GC",
+    quote:
+      "As a beginner to the game, James has been able to guide me in terms of my swing and approach play to the green. I would highly recommend this fantastic professional to anyone who wants to improve their game.",
+  },
+  {
+    name: "Tom Williams",
+    role: "Tour Professional",
+    quote:
+      "A fantastic golf coach who has a fantastic ability to observe and provide solutions that do improve your game. If you are looking to raise your game then James is the man to go to.",
+  },
+];
 
 export default function Home() {
   return (
@@ -23,6 +51,14 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30" />
+          {/* Centre vignette — keeps the headline and CTAs legible over the busiest part of the photo */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 45% at 50% 45%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.25) 55%, transparent 75%)",
+            }}
+          />
         </div>
 
         <div className="section-container relative z-10 flex-1 flex items-center justify-center pt-28 pb-16">
@@ -30,7 +66,7 @@ export default function Home() {
             {/* Overline */}
             <div className="flex items-center justify-center gap-3 mb-2">
               <div className="w-12 h-[1px] bg-accent" />
-              <span className="text-xs tracking-[0.3em] uppercase text-gray-400 font-inter">PGA Professional · Titleist Ambassador</span>
+              <span className="text-xs tracking-[0.3em] uppercase text-gray-300 font-inter">PGA Professional · Oulton Hall Academy, Leeds</span>
               <div className="w-12 h-[1px] bg-accent" />
             </div>
 
@@ -42,58 +78,147 @@ export default function Home() {
                 <BlurText text="One Clear Fix Away" speed={50} delay={400} />
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed font-inter">
-              James Whitaker, PGA Professional.<br />
-              5 brain surgeries. 50+ Tour pros fitted. Leeds &amp; District Union Head Coach.
+            <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed font-inter">
+              TrackMan analysis, one clear fix, and a practice plan you can actually use.
+              In person at Oulton Hall, online from anywhere, or a fitting built around your swing.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-              <a href="https://app.acuityscheduling.com/schedule.php?owner=34607297&calendarID=11430771" target="_blank" rel="noopener noreferrer">
-                <GoldButton variant="primary" size="lg">
-                  Book Your Assessment
+              <GoldButton variant="primary" size="lg" pulse href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
+                  Book In Person Lesson
                 </GoldButton>
-              </a>
-              <Link href="/about#story">
+              <Link href="/lessons">
                 <GoldButton variant="glass" size="lg">
-                  Hear My Story
+                  See All Coaching
                 </GoldButton>
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Scroll cue — quiet affordance above the social proof bar */}
+        {/* Scroll cue — quiet affordance at the foot of the hero */}
         <div className="relative z-10 hidden md:flex flex-col items-center gap-2 mb-6 pointer-events-none">
           <span className="text-[10px] tracking-[0.3em] uppercase text-gray-500 font-inter">Scroll</span>
           <span className="scroll-cue-line" />
         </div>
+      </section>
 
-        {/* Social proof bar — bottom of hero (in-flow so it never overlaps hero content) */}
-        <div className="w-full mt-auto">
-          <div className="border-y border-white/[0.06] py-6 bg-black/50 backdrop-blur-sm">
-            <div className="section-container">
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="text-accent text-lg font-semibold">PGA</span>
-                  <span className="text-sm text-gray-400 font-inter leading-snug">PGA Professional<br />University of Birmingham</span>
+      {/* ── The sales spine — three booking banners ── */}
+      <section className="section-padding bg-surface">
+        <div className="section-container">
+          <div className="section-header">
+            <h2 className="section-title font-playfair">Book Your Session</h2>
+            <p className="section-subtitle font-inter">
+              Three ways to work with me. Pick one and you&apos;re booked.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 auto-rows-min">
+            {/* In Person Lesson */}
+            <ScrollReveal>
+              <CrystalCard variant="gold" hover="glow" className="h-full p-0 overflow-hidden">
+                <div className="absolute inset-0">
+                  <Image
+                    src="/images/coaching/james-swing.jpg"
+                    alt="James Whitaker coaching a golfer on the range"
+                    fill
+                    className="object-cover object-center opacity-30 grayscale"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/45" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-accent text-lg font-semibold">Leeds</span>
-                  <span className="text-sm text-gray-400 font-inter leading-snug">Leeds &amp; District Union<br />Head Coach</span>
+                <div className="relative z-10 flex flex-col h-full p-8">
+                  <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">In Person</span>
+                  <h3 className="text-3xl font-playfair font-bold text-white mt-3">Book In Person Lesson</h3>
+                  <p className="text-gray-300 font-inter mt-3 leading-relaxed">
+                    Face to face at Oulton Hall. TrackMan data, one clear fix, a plan you can practise.
+                  </p>
+                  <div className="mt-auto pt-8">
+                    <div className="flex items-baseline gap-3 mb-5">
+                      <span className="text-2xl font-playfair font-bold text-accent">60 minutes</span>
+                      <span className="text-sm text-gray-400 font-inter">in person at Oulton Hall</span>
+                    </div>
+                    <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
+                        Book In Person Lesson
+                      </GoldButton>
+                    <p className="text-xs text-gray-500 font-inter mt-4 text-center">
+                      Prefer 30 minutes?{" "}
+                      <a
+                        href={BOOKING.IN_PERSON_30}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent hover:text-accent-light underline underline-offset-4"
+                      >
+                        Book a 30-minute session
+                      </a>
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-accent flex-shrink-0"><LineIcon name="venue" /></span>
-                  <span className="text-sm text-gray-400 font-inter leading-snug">Moor Allerton · Howley Hall<br />Belfry · Oulton Hall</span>
+              </CrystalCard>
+            </ScrollReveal>
+
+            {/* Custom Fitting */}
+            <ScrollReveal delay={100}>
+              <CrystalCard variant="gold" hover="glow" className="h-full p-0 overflow-hidden">
+                <div className="absolute inset-0">
+                  <Image
+                    src="/images/coaching/james-with-bag.jpg"
+                    alt="James Whitaker with his golf bag on the range"
+                    fill
+                    className="object-cover object-center opacity-30 grayscale"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/45" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-accent flex-shrink-0"><LineIcon name="press" /></span>
-                  <span className="text-sm text-gray-400 font-inter leading-snug">Today&apos;s Golfer · Nat Club Golfer<br />Golfshake</span>
+                <div className="relative z-10 flex flex-col h-full p-8">
+                  <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Custom Fit</span>
+                  <h3 className="text-3xl font-playfair font-bold text-white mt-3">Book Custom Fitting</h3>
+                  <p className="text-gray-300 font-inter mt-3 leading-relaxed">
+                    Find the equipment that actually suits your swing.
+                  </p>
+                  <div className="mt-auto pt-8">
+                    <div className="flex items-baseline gap-3 mb-5">
+                      <span className="text-2xl font-playfair font-bold text-accent">Free fitting</span>
+                      <span className="text-sm text-gray-400 font-inter">30 minutes · TrackMan, Oulton Hall</span>
+                    </div>
+                    <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
+                        Book Custom Fitting
+                      </GoldButton>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-accent flex-shrink-0"><LineIcon name="trophy" /></span>
-                  <span className="text-sm text-gray-400 font-inter leading-snug">50+ European Tour<br />Pros Fitted</span>
+              </CrystalCard>
+            </ScrollReveal>
+
+            {/* Online Lesson */}
+            <ScrollReveal delay={200}>
+              <CrystalCard variant="gold" hover="glow" className="h-full p-0 overflow-hidden">
+                <div className="absolute inset-0">
+                  <Image
+                    src="/images/coaching/james-portrait.jpg"
+                    alt="James Whitaker, PGA Professional"
+                    fill
+                    className="object-cover object-center opacity-30 grayscale"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/45" />
                 </div>
-              </div>
-            </div>
+                <div className="relative z-10 flex flex-col h-full p-8">
+                  <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Online</span>
+                  <h3 className="text-3xl font-playfair font-bold text-white mt-3">Book Online Lesson</h3>
+                  <p className="text-gray-300 font-inter mt-3 leading-relaxed">
+                    Send your swing, get your fix back by video.
+                  </p>
+                  <div className="mt-auto pt-8">
+                    <div className="flex items-baseline gap-3 mb-5">
+                      <span className="text-2xl font-playfair font-bold text-accent">Anywhere</span>
+                      <span className="text-sm text-gray-400 font-inter">Online coaching · booked by message</span>
+                    </div>
+                    <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
+                        Book Online Lesson
+                      </GoldButton>
+                  </div>
+                </div>
+              </CrystalCard>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -158,14 +283,15 @@ export default function Home() {
                 <p className="text-gray-400 mb-8 text-lg font-inter">
                   You don&apos;t need 20 swing thoughts. You need <strong className="text-white">ONE clear fix</strong>.
                   <br /><br />
-                  That&apos;s my philosophy. That&apos;s my process. That&apos;s exactly how I got 50+ European Tour professionals to trust me with their game.
+                  That&apos;s my philosophy. That&apos;s my process. That&apos;s how every session is built — and how every golfer gets the same
+                  single, measurable thing to work on.
                 </p>
                 <ol className="space-y-5">
                   <li className="flex items-start gap-4">
                     <div className="w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center text-accent text-lg font-bold flex-shrink-0 font-inter">1</div>
                     <div>
                       <h3 className="font-semibold text-white font-inter">Diagnose</h3>
-                      <p className="text-sm text-gray-500 font-inter">Trackman data and video — the single thing holding your game back.</p>
+                      <p className="text-sm text-gray-500 font-inter">TrackMan data and video — the single thing holding your game back.</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-4">
@@ -191,7 +317,7 @@ export default function Home() {
                   </li>
                 </ol>
                 <div className="mt-8 pt-8 border-t border-white/[0.08]">
-                  <Link href="/about#method">
+                  <Link href="/lessons">
                     <GoldButton variant="secondary" size="md" className="w-full">
                       Learn The Method
                     </GoldButton>
@@ -206,13 +332,8 @@ export default function Home() {
       {/* ── Services Grid ── */}
       <section className="section-padding bg-surface">
         <div className="section-container">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-8 h-[1px] bg-accent" />
-            <span className="text-xs tracking-[0.3em] uppercase text-gray-500 font-inter">Services</span>
-            <div className="w-8 h-[1px] bg-accent" />
-          </div>
           <div className="section-header">
-            <h2 className="section-title font-playfair">Coaching Services</h2>
+            <h2 className="section-title font-playfair">Pick Your Session</h2>
             <p className="section-subtitle font-inter">
               Whether you want to fix your swing in one session or build a complete game,
               I&apos;ve got a plan for you.
@@ -226,19 +347,17 @@ export default function Home() {
                 <div className="text-2xl mb-4 text-accent font-playfair font-bold">In-Person</div>
                 <h3 className="text-2xl font-playfair font-bold mb-3 text-white">In-Person Coaching</h3>
                 <p className="text-gray-400 mb-6 font-inter">
-                  Trackman-powered analysis. One clear takeaway. Real improvement in your local Leeds coaching facility.
+                  TrackMan-powered analysis. One clear takeaway. Real improvement at Oulton Hall Academy, Leeds.
                 </p>
                 <ul className="space-y-2 text-sm text-gray-400 mb-6 font-inter">
-                  <li>✓ Trackman data &amp; video</li>
+                  <li>✓ TrackMan data &amp; video</li>
                   <li>✓ One clear fix</li>
                   <li>✓ Personal practice plan</li>
                   <li>✓ Follow-up support</li>
                 </ul>
-                <Link href="/contact#booking">
-                  <GoldButton variant="secondary" size="md" className="w-full">
+                <GoldButton variant="secondary" size="md" className="w-full" href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
                     Book In-Person
                   </GoldButton>
-                </Link>
               </CrystalCard>
             </ScrollReveal>
 
@@ -251,7 +370,7 @@ export default function Home() {
                 <div className="text-2xl mb-4 text-accent font-playfair font-bold">Online</div>
                 <h3 className="text-2xl font-playfair font-bold mb-3 text-white">Online Coaching</h3>
                 <p className="text-gray-400 mb-6 font-inter">
-                  Professional coaching from anywhere. Upload your swing, get your One Clear Fix within 48 hours.
+                  Professional coaching from anywhere. Upload your swing, get your One Clear Fix by video.
                 </p>
                 <ul className="space-y-2 text-sm text-gray-400 mb-6 font-inter">
                   <li>✓ Video analysis</li>
@@ -260,11 +379,9 @@ export default function Home() {
                   <li>✓ Ongoing support</li>
                 </ul>
                 <div className="mt-auto">
-                  <Link href="/contact#online">
-                    <GoldButton variant="primary" size="md" className="w-full">
-                      Try Online Coaching
+                  <GoldButton variant="primary" size="md" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
+                      Book Online Coaching
                     </GoldButton>
-                  </Link>
                 </div>
               </CrystalCard>
             </ScrollReveal>
@@ -275,13 +392,11 @@ export default function Home() {
                 <div className="text-xl mb-3 text-accent font-playfair font-bold">Fitting</div>
                 <h3 className="text-xl font-playfair font-bold mb-2 text-white">Custom Fitting</h3>
                 <p className="text-gray-500 text-sm mb-4 font-inter">
-                  The same fitting the pros get. Trackman-certified with tools to optimize your equipment.
+                  The same fitting the pros get. TrackMan-certified with tools to optimize your equipment.
                 </p>
-                <Link href="/contact#fitting">
-                  <GoldButton variant="glass" size="sm" className="w-full">
+                <GoldButton variant="glass" size="sm" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
                     Book Fitting
                   </GoldButton>
-                </Link>
               </CrystalCard>
             </ScrollReveal>
 
@@ -295,7 +410,7 @@ export default function Home() {
                 </p>
                 <Link href="/contact#playing">
                   <GoldButton variant="glass" size="sm" className="w-full">
-                    Book Playing Lesson
+                    Enquire About Playing Lessons
                   </GoldButton>
                 </Link>
               </CrystalCard>
@@ -304,76 +419,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Resilience — one understated line, in his own voice ── */}
+      {/* ── Proof band — factual, current, no past-tense credentials ── */}
       <section className="border-t border-white/[0.06] bg-black">
-        <div className="section-container">
-          <div className="py-14 max-w-3xl mx-auto text-center">
-            <ScrollReveal>
-              <p className="text-lg md:text-xl text-gray-400 italic font-playfair leading-relaxed">
-                &ldquo;I rebuilt my own golf swing from zero after five brain surgeries. I know what
-                under pressure really means — you can only hold one thought. That&apos;s why I teach one clear fix at a time.&rdquo;
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={100}>
-              <Link href="/about#story" className="inline-block mt-6 text-accent hover:text-accent-light text-sm tracking-wider uppercase font-inter">
-                Read the full story on About
-              </Link>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Free Assessment CTA ── */}
-      <section className="section-padding bg-accent relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 70%)`,
-          }}
-        />
-
-        <div className="section-container relative z-10 text-center">
-          <ScrollReveal>
-            <h2 className="text-4xl md:text-6xl font-playfair font-bold mb-6 text-white">
-              Get Your Free Swing Assessment
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <p className="text-xl text-white/80 max-w-2xl mx-auto mb-10 font-inter">
-              Send your swing video by WhatsApp and I&apos;ll give you ONE clear fix to work on.
-              No commitment, just value.
-              <br />
-              Used by golfers from 50+ European Tour pros to absolute beginners.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="max-w-xl mx-auto">
-              <CrystalCard className="p-8 text-center">
-                <div className="w-16 h-16 mx-auto bg-accent/10 rounded-2xl flex items-center justify-center text-3xl mb-5">
-                  💬
-                </div>
-                <h3 className="text-2xl font-playfair font-bold text-white mb-3">Send Your Swing on WhatsApp</h3>
-                <p className="text-gray-400 mb-6 font-inter">
-                  Record on your phone, send it across. The fastest way to your free assessment.
-                </p>
-                <a
-                  href="https://wa.me/447810647976?text=Hi%20James%2C%20I%27d%20like%20a%20free%20swing%20assessment"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter w-full sm:w-auto"
-                >
-                  💬 Message on WhatsApp
-                </a>
-                <p className="text-sm text-gray-400 mt-4 font-inter">
-                  Or email <a href="mailto:james@jwgolf.co.uk?subject=Free%20Swing%20Assessment" className="text-accent hover:underline">james@jwgolf.co.uk</a> with your video
-                </p>
-              </CrystalCard>
-              <p className="text-center text-sm text-gray-400 mt-4 font-inter">
-                I&apos;ll get back to you within 48 hours with your free assessment.
-              </p>
+        <div className="section-container py-14">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+            <div className="flex items-center gap-3">
+              <span className="text-accent text-lg font-semibold">PGA</span>
+              <span className="text-sm text-gray-400 font-inter leading-snug">PGA Professional<br />University of Birmingham</span>
             </div>
-          </ScrollReveal>
+            <div className="flex items-center gap-3">
+              <span className="text-accent flex-shrink-0"><LineIcon name="venue" /></span>
+              <span className="text-sm text-gray-400 font-inter leading-snug">Oulton Hall Academy<br />Leeds</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-accent flex-shrink-0"><LineIcon name="press" /></span>
+              <span className="text-sm text-gray-400 font-inter leading-snug">Today&apos;s Golfer · Nat Club Golfer<br />Golfshake</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-accent flex-shrink-0"><LineIcon name="trophy" /></span>
+              <span className="text-sm text-gray-400 font-inter leading-snug">TrackMan<br />Analysis On Every Session</span>
+            </div>
+            {PROS_CLAIM_ENABLED && (
+              <div className="flex items-center gap-3">
+                <span className="text-accent flex-shrink-0"><LineIcon name="trophy" /></span>
+                <span className="text-sm text-gray-400 font-inter leading-snug">50+ European Tour<br />Pros Fitted</span>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -388,8 +460,9 @@ export default function Home() {
           <div className="section-header">
             <h2 className="section-title font-playfair">What Golfers Say</h2>
             <p className="section-subtitle font-inter">
-              From 50+ European Tour professionals to local Leeds golfers,
-              my methods deliver results.
+              {PROS_CLAIM_ENABLED
+                ? "From 50+ European Tour professionals to local Leeds golfers, my methods deliver results."
+                : "Real golfers, real fixes — one clear thing to work on, session after session."}
             </p>
           </div>
 
@@ -399,7 +472,7 @@ export default function Home() {
               <div className="flex flex-col md:flex-row gap-6">
                 <div className="flex items-center gap-4 md:flex-col md:items-start md:flex-shrink-0 md:w-56">
                   <div className="w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center text-2xl flex-shrink-0">
-                    👤
+                    MS
                   </div>
                   <div>
                     <h4 className="font-bold text-white font-inter">Mark Speight</h4>
@@ -426,109 +499,89 @@ export default function Home() {
             </CrystalCard>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <ScrollReveal>
-              <CrystalCard className="p-8 h-full" hover="glow">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-full bg-white/[0.05] flex items-center justify-center text-2xl">
-                    👤
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white font-inter">Mark Thompson</h4>
-                    <p className="text-sm text-gray-500 font-inter">Handicap: 18 → 6</p>
-                  </div>
-                </div>
-                <p className="text-lg text-gray-300 italic mb-4 font-inter">
-                  &ldquo;James is a fantastic coach. My game has greatly improved during my time with him. He shows great patience and has fantastic technical knowledge of the game.&rdquo;
-                </p>
-                <div className="flex text-accent text-xl">★★★★★</div>
-              </CrystalCard>
-            </ScrollReveal>
-
-            <ScrollReveal delay={150}>
-              <CrystalCard className="p-8 h-full" hover="glow">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-full bg-white/[0.05] flex items-center justify-center text-2xl">
-                    👤
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white font-inter">Sarah Johnson</h4>
-                    <p className="text-sm text-gray-500 font-inter">Lady Member, Leeds GC</p>
-                  </div>
-                </div>
-                <p className="text-lg text-gray-300 italic mb-4 font-inter">
-                  &ldquo;As a beginner to the game, James has been able to guide me in terms of my swing and approach play to the green. I would highly recommend this fantastic professional to anyone who wants to improve their game.&rdquo;
-                </p>
-                <div className="flex text-accent text-xl">★★★★★</div>
-              </CrystalCard>
-            </ScrollReveal>
-
-            <ScrollReveal delay={300}>
-              <CrystalCard className="p-8 h-full" hover="glow">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-full bg-white/[0.05] flex items-center justify-center text-2xl">
-                    👤
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white font-inter">Tom Williams</h4>
-                    <p className="text-sm text-gray-500 font-inter">Tour Professional</p>
-                  </div>
-                </div>
-                <p className="text-lg text-gray-300 italic mb-4 font-inter">
-                  &ldquo;A fantastic golf coach who has a fantastic ability to observe and provide solutions that do improve your game. If you are looking to raise your game then James is the man to go to.&rdquo;
-                </p>
-                <div className="flex text-accent text-xl">★★★★★</div>
-              </CrystalCard>
-            </ScrollReveal>
-          </div>
+          {TESTIMONIALS_VERIFIED && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {TESTIMONIALS.map((testimonial, index) => (
+                <ScrollReveal key={testimonial.name} delay={index * 150}>
+                  <CrystalCard className="p-8 h-full" hover="glow">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="w-12 h-12 rounded-full bg-white/[0.05] flex items-center justify-center text-sm font-semibold text-gray-300">
+                        {testimonial.name
+                          .split(" ")
+                          .map((part) => part[0])
+                          .join("")}
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white font-inter">{testimonial.name}</h4>
+                        <p className="text-sm text-gray-500 font-inter">{testimonial.role}</p>
+                      </div>
+                    </div>
+                    <p className="text-lg text-gray-300 italic mb-4 font-inter">
+                      &ldquo;{testimonial.quote}&rdquo;
+                    </p>
+                    <div className="flex text-accent text-xl">★★★★★</div>
+                  </CrystalCard>
+                </ScrollReveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* ── Credentials ── */}
-      <section className="section-padding bg-surface">
-        <div className="section-container">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-8 h-[1px] bg-accent" />
-            <span className="text-xs tracking-[0.3em] uppercase text-gray-500 font-inter">Credentials</span>
-            <div className="w-8 h-[1px] bg-accent" />
-          </div>
-          <div className="section-header">
-            <h2 className="section-title font-playfair">Credentials</h2>
-            <p className="section-subtitle font-inter">
-              The same credentials the pros trust
-            </p>
-          </div>
+      {/* ── Free Assessment CTA ── */}
+      <section className="section-padding bg-accent relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 70%)`,
+          }}
+        />
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <ScrollReveal className="h-full">
-              <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-2xl mb-3 text-accent font-playfair font-bold">T</div>
-                <h3 className="text-lg font-playfair font-bold mb-2 text-white">Titleist Ambassador</h3>
-                <p className="text-sm text-gray-500 font-inter">Equipment expert &amp; fitter</p>
+        <div className="section-container relative z-10 text-center">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-6xl font-playfair font-bold mb-6 text-white">
+              Get Your Free Swing Assessment
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={100}>
+            <p className="text-xl text-white/80 max-w-2xl mx-auto mb-10 font-inter">
+              Send your swing video by WhatsApp and I&apos;ll give you ONE clear fix to work on.
+              No commitment, just value.
+              <br />
+              {PROS_CLAIM_ENABLED
+                ? "Used by golfers from 50+ European Tour pros to absolute beginners."
+                : "Used by golfers from first-timers to club players."}
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="max-w-xl mx-auto">
+              <CrystalCard className="p-8 text-center">
+                <div className="w-16 h-16 mx-auto bg-accent/10 rounded-2xl flex items-center justify-center text-accent text-2xl font-playfair font-bold mb-5">
+                  WA
+                </div>
+                <h3 className="text-2xl font-playfair font-bold text-white mb-3">Send Your Swing on WhatsApp</h3>
+                <p className="text-gray-400 mb-6 font-inter">
+                  Record on your phone, send it across. The fastest way to your free assessment.
+                </p>
+                <a
+                  href={BOOKING.ASSESSMENT_WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter w-full sm:w-auto"
+                >
+                  Message on WhatsApp
+                </a>
+                <p className="text-sm text-gray-400 mt-4 font-inter">
+                  Or email{" "}
+                  <a href={BOOKING.ASSESSMENT_EMAIL} className="text-accent hover:underline">james@jwgolf.co.uk</a> with your video
+                </p>
               </CrystalCard>
-            </ScrollReveal>
-            <ScrollReveal delay={100} className="h-full">
-              <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-2xl mb-3 text-accent font-playfair font-bold">PGA</div>
-                <h3 className="text-lg font-playfair font-bold mb-2 text-white">PGA Professional</h3>
-                <p className="text-sm text-gray-500 font-inter">Certified coach</p>
-              </CrystalCard>
-            </ScrollReveal>
-            <ScrollReveal delay={200} className="h-full">
-              <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-2xl mb-3 text-accent font-playfair font-bold">LDC</div>
-                <h3 className="text-lg font-playfair font-bold mb-2 text-white">Leeds Head Coach</h3>
-                <p className="text-sm text-gray-500 font-inter">Union appointed</p>
-              </CrystalCard>
-            </ScrollReveal>
-            <ScrollReveal delay={300} className="h-full">
-              <CrystalCard className="p-6 text-center" hover="glow">
-                <div className="text-2xl mb-3 text-accent font-playfair font-bold">50+</div>
-                <h3 className="text-lg font-playfair font-bold mb-2 text-white">50+ Tour Pros</h3>
-                <p className="text-sm text-gray-500 font-inter">Elite custom fitting</p>
-              </CrystalCard>
-            </ScrollReveal>
-          </div>
+              <p className="text-center text-sm text-gray-400 mt-4 font-inter">
+                I&apos;ll get back to you within 48 hours with your free assessment.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -558,6 +611,34 @@ export default function Home() {
               </div>
             </CrystalCard>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ── Final CTA band — the three routes again, compact ── */}
+      <section className="section-padding relative overflow-hidden">
+        <AuroraBackground className="absolute inset-0" />
+        <div className="section-container relative z-10 text-center">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-6xl font-playfair font-bold mb-6 text-white">
+              Ready To Fix Your Game?
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={100}>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-inter">
+              Book in person at Oulton Hall, book a fitting, or start online — whatever your swing needs next.
+            </p>
+          </ScrollReveal>
+          <div className="flex flex-col md:flex-row gap-4 justify-center">
+            <GoldButton variant="primary" size="lg" pulse href={BOOKING.IN_PERSON} target="_blank" rel="noopener noreferrer">
+                Book In Person Lesson
+              </GoldButton>
+            <GoldButton variant="secondary" size="lg" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
+                Book Custom Fitting
+              </GoldButton>
+            <GoldButton variant="glass" size="lg" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
+                Book Online Lesson
+              </GoldButton>
+          </div>
         </div>
       </section>
     </div>
