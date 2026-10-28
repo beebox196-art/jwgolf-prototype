@@ -171,17 +171,17 @@ export default function Home() {
                 </div>
                 <div className="relative z-10 flex flex-col h-full p-8">
                   <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Custom Fit</span>
-                  <h3 className="text-3xl font-playfair font-bold text-white mt-3">Book Custom Fitting</h3>
+                  <h3 className="text-3xl font-playfair font-bold text-white mt-3">Book A Free Fitting</h3>
                   <p className="text-gray-300 font-inter mt-3 leading-relaxed">
-                    Find the equipment that actually suits your swing.
+                    Find the equipment that actually suits your swing — and it costs you nothing.
                   </p>
                   <div className="mt-auto pt-8">
                     <div className="flex items-baseline gap-3 mb-5">
-                      <span className="text-2xl font-playfair font-bold text-accent">Free fitting</span>
+                      <span className="text-2xl font-playfair font-bold text-accent">Free of charge</span>
                       <span className="text-sm text-gray-400 font-inter">30 minutes · TrackMan, Oulton Hall</span>
                     </div>
                     <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                        Book Custom Fitting
+                        Book A Free Fitting
                       </GoldButton>
                   </div>
                 </div>
@@ -210,11 +210,22 @@ export default function Home() {
                   <div className="mt-auto pt-8">
                     <div className="flex items-baseline gap-3 mb-5">
                       <span className="text-2xl font-playfair font-bold text-accent">Anywhere</span>
-                      <span className="text-sm text-gray-400 font-inter">Online coaching · booked by message</span>
+                      <span className="text-sm text-gray-400 font-inter">Online coaching · on Skillest</span>
                     </div>
                     <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
                         Book Online Lesson
                       </GoldButton>
+                    <p className="text-xs text-gray-500 font-inter mt-4 text-center">
+                      Showing as unavailable?{" "}
+                      <a
+                        href={BOOKING.ONLINE_WHATSAPP}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent hover:text-accent-light underline underline-offset-4"
+                      >
+                        Message James directly
+                      </a>
+                    </p>
                   </div>
                 </div>
               </CrystalCard>
@@ -389,13 +400,13 @@ export default function Home() {
             {/* Fitting — 1×1 */}
             <ScrollReveal delay={200}>
               <CrystalCard className="h-full p-6" hover="glow">
-                <div className="text-xl mb-3 text-accent font-playfair font-bold">Fitting</div>
+                <div className="text-xl mb-3 text-accent font-playfair font-bold">Fitting · Free</div>
                 <h3 className="text-xl font-playfair font-bold mb-2 text-white">Custom Fitting</h3>
                 <p className="text-gray-500 text-sm mb-4 font-inter">
-                  The same fitting the pros get. TrackMan-certified with tools to optimize your equipment.
+                  The same fitting the pros get, free of charge. TrackMan-certified, matched to your swing.
                 </p>
                 <GoldButton variant="glass" size="sm" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                    Book Fitting
+                    Book A Free Fitting
                   </GoldButton>
               </CrystalCard>
             </ScrollReveal>
@@ -625,7 +636,7 @@ export default function Home() {
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-inter">
-              Book in person at Oulton Hall, book a fitting, or start online — whatever your swing needs next.
+              Book in person at Oulton Hall, book a free fitting, or start online — whatever your swing needs next.
             </p>
           </ScrollReveal>
           <div className="flex flex-col md:flex-row gap-4 justify-center">
@@ -633,7 +644,7 @@ export default function Home() {
                 Book In Person Lesson
               </GoldButton>
             <GoldButton variant="secondary" size="lg" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                Book Custom Fitting
+                Book A Free Fitting
               </GoldButton>
             <GoldButton variant="glass" size="lg" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
                 Book Online Lesson

@@ -29,19 +29,19 @@ export default function CustomFittingPage() {
         <div className="section-container relative z-10 text-center py-20">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="w-8 h-[1px] bg-accent" />
-            <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Custom Fitting</span>
+            <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Custom Fitting · Free</span>
             <div className="w-8 h-[1px] bg-accent" />
           </div>
           <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 text-white">
             <BlurText text="Clubs That Match Your Swing" speed={50} delay={300} />
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto font-inter leading-relaxed">
-            A TrackMan fitting at Oulton Hall Academy, Leeds. Every measurement matched to
-            how you actually swing — not to a size chart.
+            A TrackMan fitting at Oulton Hall Academy, Leeds — free of charge. Every measurement
+            matched to how you actually swing, not to a size chart.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
             <GoldButton variant="primary" size="lg" pulse href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                Book Custom Fitting
+                Book A Free Fitting
               </GoldButton>
             <Link href="/lessons">
               <GoldButton variant="glass" size="lg">
@@ -108,15 +108,15 @@ export default function CustomFittingPage() {
               <CrystalCard className="p-8 h-full">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-8 h-[1px] bg-accent" />
-                  <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Why It&apos;s Free</span>
+                  <span className="text-xs tracking-[0.3em] uppercase text-accent font-inter">Free Of Charge</span>
                 </div>
                 <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
-                  The Fitting Costs <br />
-                  <span className="text-accent">You Nothing</span>
+                  The Fitting Is <br />
+                  <span className="text-accent">Free Of Charge</span>
                 </h2>
                 <p className="text-xl text-gray-400 mb-8 leading-relaxed font-inter">
-                  When you buy your clubs through me, the fitting is completely free. I don&apos;t
-                  charge for the fitting itself — because the right clubs are the point.
+                  A full 30-minute TrackMan fitting at Oulton Hall Academy, and it costs you
+                  nothing. There is no fitting fee — the fitting is the service, not the upsell.
                 </p>
                 <ul className="space-y-3 text-gray-400 font-inter">
                   <li>✓ 30-minute TrackMan fitting at Oulton Hall Academy</li>
@@ -126,7 +126,7 @@ export default function CustomFittingPage() {
                 </ul>
                 <p className="text-sm text-gray-500 mt-8 italic font-inter leading-relaxed">
                   The right set-up sells itself. I&apos;d rather fit you properly than sell you
-                  the wrong clubs twice.
+                  the wrong clubs twice — so measuring you costs nothing.
                 </p>
               </CrystalCard>
             </ScrollReveal>
@@ -187,13 +187,12 @@ export default function CustomFittingPage() {
           </ScrollReveal>
           <ScrollReveal delay={100}>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-inter">
-              Book a fitting at Oulton Hall Academy. It takes 30 minutes and it is free when
-              you buy your clubs through me.
+              Book a fitting at Oulton Hall Academy. It takes 30 minutes and it is free of charge.
             </p>
           </ScrollReveal>
           <ScrollReveal delay={200}>
             <GoldButton variant="primary" size="lg" pulse href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                Book Custom Fitting
+                Book A Free Fitting
               </GoldButton>
           </ScrollReveal>
         </div>

@@ -265,14 +265,14 @@ export default function ContactPage() {
           </div>
 
 
-          {/* Book an online lesson — enquiry routes live in booking.ts */}
+          {/* Book an online lesson — Skillest. Enquiry routes live in booking.ts */}
           <ScrollReveal>
             <CrystalCard variant="gold" className="p-8 mb-10" hover="glow">
               <div className="text-center mb-6">
                 <h3 className="text-2xl font-playfair font-bold text-white mb-2">Book An Online Lesson</h3>
                 <p className="text-gray-400 font-inter">
-                  Online lessons are booked as a conversation first — send me your swing and your goals,
-                  and I&apos;ll come back with a session time and what we&apos;ll work on.
+                  Online lessons are booked and delivered through Skillest. Pick your lesson there,
+                  upload your swing, and I&apos;ll come back with your One Clear Fix.
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -282,13 +282,15 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-colors font-inter"
                 >
-                  Enquire on WhatsApp
+                  Book on Skillest
                 </a>
                 <a
-                  href={BOOKING.ONLINE_EMAIL}
+                  href={BOOKING.ONLINE_WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-inter"
                 >
-                  Enquire by Email
+                  Ask First on WhatsApp
                 </a>
               </div>
             </CrystalCard>
@@ -435,7 +437,7 @@ export default function ContactPage() {
           <div className="section-header mb-12 text-center">
             <h2 className="section-title font-playfair">Custom Club Fitting</h2>
             <p className="section-subtitle font-inter">
-              The same fitting the pros get. Trackman-certified equipment analysis.
+              The same fitting the pros get, free of charge. Trackman-certified equipment analysis.
             </p>
           </div>
 

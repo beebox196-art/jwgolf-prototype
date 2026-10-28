@@ -14,11 +14,12 @@
  * - No `aggregateRating` / `review`. The homepage carries three written
  *   testimonials, but turning those into a numeric aggregate rating would
  *   be a summary we invented.
- * - No `offers` with a `price`. The published pricing is internally
- *   inconsistent (the lessons table lists Custom Fitting as FREE while the
- *   Custom Fitting section lists per-bag fitting prices) and the online
- *   package pricing is flagged in the source as not yet confirmed. A
- *   machine-readable price would either be wrong or premature.
+ * - No `offers` with a `price`, and no `priceRange`. The site publishes no
+ *   lesson, fitting or package prices at all — every booking goes to Acuity
+ *   or Skillest, where the real prices live. Custom fitting is free of
+ *   charge, so any numeric or tiered price here would be wrong. (The
+ *   `priceRange` field this file used to carry was removed on 28 Oct 2026
+ *   for that reason.)
  * - No `openingHours`. The site only says he is "usually available during
  *   weekday evenings and weekends", which is not a schedule.
  * - The address is the one printed on the contact page (Oulton Hall
@@ -76,7 +77,7 @@ const services = [
     name: "Custom Fitting",
     serviceType: "Golf Club Fitting",
     description:
-      "A 30-minute TrackMan custom fitting at Oulton Hall Academy, Leeds, covering length, lie, loft, shaft flex and weight, and grip — matched to the golfer's own swing.",
+      "A 30-minute TrackMan custom fitting at Oulton Hall Academy, Leeds, free of charge, covering length, lie, loft, shaft flex and weight, and grip — matched to the golfer's own swing.",
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "City", name: "Leeds" },
     url: `${SITE_URL}/custom-fitting`,
@@ -141,7 +142,6 @@ const jsonLd = {
       logo: `${SITE_URL}/images/logo.png`,
       telephone: PHONE,
       email: "james@jwgolf.co.uk",
-      priceRange: "££",
       founder: { "@id": `${SITE_URL}/#james-whitaker` },
       employee: { "@id": `${SITE_URL}/#james-whitaker` },
       address: {

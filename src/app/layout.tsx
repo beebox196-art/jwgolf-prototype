@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import InstagramIcon from "@/components/InstagramIcon";
 import StructuredData from "@/components/StructuredData";
+import BrandLogo from "@/components/BrandLogo";
 import { BOOKING } from "@/lib/booking";
 
 const inter = Inter({
@@ -42,20 +43,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <div className="section-container">
             <div className="flex items-center justify-between py-4 md:py-5">
               <Link href="/" className="flex items-center gap-3 group">
-                {/* Typographic wordmark — replaces the boxed raster logo (dark-green box clashed with the black header).
-                    Matches the brand-pack lockup: script-feel serif name over spaced gold GOLF wordmark. */}
-                <span className="flex flex-col leading-none">
-                  <span className="font-playfair font-bold text-xl md:text-2xl text-white tracking-tight group-hover:text-accent-light transition-colors">
-                    James Whitaker
-                  </span>
-                  <span className="flex items-center gap-2 mt-1">
-                    <span className="h-[1px] w-4 bg-accent/60" />
-                    <span className="text-[0.6rem] md:text-xs tracking-[0.35em] uppercase text-accent font-inter">
-                      Golf
-                    </span>
-                    <span className="h-[1px] w-4 bg-accent/60" />
-                  </span>
-                </span>
+                {/* Brand lockup — typographic wordmark by default; the header logo
+                    component swaps to a real asset the moment one is registered
+                    in src/components/BrandLogo.tsx. See that file's header. */}
+                <BrandLogo />
               </Link>
 
               <div className="hidden md:flex items-center gap-8">
@@ -105,10 +96,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 </a>
               </div>
 
-              <div className="md:hidden flex items-center gap-2">
+              {/* Mobile CTAs — compact variants. The .btn-* classes bake in px-8 py-4,
+                  which overflows a 375px header, so the size is overridden here via
+                  an explicit [!] important modifier rather than fighting the cascade. */}
+              <div className="md:hidden flex items-center gap-1.5 shrink-0">
                 <a
                   href="tel:07810647976"
-                  className="btn-secondary px-3 py-2 text-sm"
+                  className="btn-secondary px-2.5! py-2! text-xs! whitespace-nowrap"
                   aria-label="Call James"
                 >
                   📱 Call
@@ -117,7 +111,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   href={BOOKING.IN_PERSON}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary px-4 py-2 text-sm"
+                  className="btn-primary px-3! py-2! text-xs! whitespace-nowrap"
                 >
                   Book
                 </a>

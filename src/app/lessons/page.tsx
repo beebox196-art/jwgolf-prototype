@@ -125,7 +125,7 @@ export default function LessonsPage() {
                     Book In Person
                   </GoldButton>
                 <GoldButton variant="secondary" size="md" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                    Book Custom Fitting
+                    Book A Free Fitting
                   </GoldButton>
                 <GoldButton variant="glass" size="md" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
                     Book Online Lesson
@@ -191,8 +191,8 @@ export default function LessonsPage() {
                 <h3 className="text-2xl font-playfair font-bold mb-6 text-white">Book Your Session</h3>
 
                 <p className="text-gray-400 mb-8 leading-relaxed font-inter">
-                  Book straight into my live diary. 60-minute and 30-minute lessons are both
-                  available, and you pick the slot that suits you.
+                  Book straight into my live diary. 30-minute and 60-minute in-person lessons are
+                  both there, and you pick the slot that suits you.
                 </p>
 
                 <div className="space-y-4 mb-8">
@@ -212,8 +212,8 @@ export default function LessonsPage() {
                     </GoldButton>
                 </div>
 
-                <p className="text-center text-sm text-gray-600 mt-4 font-inter">
-                  *Free swing assessment with any booking
+                <p className="text-center text-sm text-gray-500 mt-4 font-inter">
+                  Free swing assessment with any booking
                 </p>
               </CrystalCard>
             </ScrollReveal>
@@ -242,7 +242,7 @@ export default function LessonsPage() {
 
                 <div className="space-y-4 mb-8">
                   {[
-                    { num: "1", title: "Send Your Swing", desc: "Record on your phone and send by WhatsApp, or email if you prefer" },
+                    { num: "1", title: "Record and upload", desc: "Book on Skillest, record your swing on your phone, and upload it there" },
                     { num: "2", title: "Detailed Analysis", desc: "I analyze your swing and identify one clear fix" },
                     { num: "3", title: "Personal Video Feedback", desc: "I record a custom video explaining your one fix" },
                     { num: "4", title: "Practice Plan", desc: "Drills and exercises to make the fix stick" },
@@ -259,10 +259,21 @@ export default function LessonsPage() {
                   ))}
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <GoldButton variant="secondary" size="lg" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
+                <div className="mt-auto">
+                  <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
                       Book Online Lesson
                     </GoldButton>
+                  <p className="text-center text-xs text-gray-500 mt-4 font-inter">
+                    Online lessons are hosted on Skillest. Prefer to ask first?{" "}
+                    <a
+                      href={BOOKING.ONLINE_WHATSAPP}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:text-accent-light underline underline-offset-4"
+                    >
+                      Message me on WhatsApp
+                    </a>
+                  </p>
                 </div>
               </CrystalCard>
             </ScrollReveal>
@@ -325,8 +336,8 @@ export default function LessonsPage() {
             </ScrollReveal>
             <ScrollReveal delay={200}>
               <p className="text-xl text-white/85 max-w-3xl mx-auto mb-8 leading-relaxed font-inter">
-                When you buy your clubs through me, the fitting is <strong className="text-white">completely free</strong>.
-                I don&apos;t charge for the fitting itself — because the right clubs are the point.
+                The fitting is <strong className="text-white">free of charge</strong>. No fee and no catch — the right
+                clubs are the point, so measuring you properly should never be the thing that puts you off.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={300}>
@@ -340,7 +351,8 @@ export default function LessonsPage() {
                 <CrystalCard className="p-5">
                   <h4 className="font-bold text-white mb-2 font-playfair">Why It&apos;s Free</h4>
                   <p className="text-sm text-white/80 font-inter">
-                    The right set-up sells itself. I&apos;d rather fit you properly than sell you the wrong clubs twice.
+                    A proper fitting costs you nothing. The right set-up sells itself — I&apos;d rather
+                    fit you properly than sell you the wrong clubs twice.
                   </p>
                 </CrystalCard>
                 <CrystalCard className="p-5">
@@ -372,7 +384,7 @@ export default function LessonsPage() {
                 </div>
                 <h2 className="text-3xl sm:text-3xl sm:text-4xl md:text-5xl font-playfair font-bold mb-6">
                   The Same Fitting <br />
-                  <span className="text-accent">The Pros Get</span>
+                  <span className="text-accent">The Pros Get — Free</span>
                 </h2>
                 <p className="text-xl text-gray-400 mb-8 leading-relaxed font-inter">
                   {PROS_CLAIM_ENABLED
@@ -430,14 +442,14 @@ export default function LessonsPage() {
 
                 <CrystalCard variant="green" className="p-4 mb-6">
                   <p className="text-sm text-gray-400 font-inter">
-                    <span className="font-bold text-accent">✓</span> All fittings include Trackman data,
+                    <span className="font-bold text-accent">✓</span> Free of charge — all fittings include Trackman data,
                     launch monitor analysis, and written report
                   </p>
                 </CrystalCard>
 
                 <div className="flex flex-col gap-3">
                   <GoldButton variant="primary" size="lg" className="w-full" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                      Book Custom Fitting
+                      Book A Free Fitting
                     </GoldButton>
                   <Link href="/custom-fitting">
                     <GoldButton variant="secondary" size="md" className="w-full">
@@ -580,7 +592,7 @@ export default function LessonsPage() {
           <ScrollReveal delay={100}>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-inter">
               Choose from in-person coaching in Leeds, online coaching from anywhere,
-              or custom club fitting with the same technology the pros use.
+              or a free custom club fitting with the same technology the pros use.
             </p>
           </ScrollReveal>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

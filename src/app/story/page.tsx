@@ -239,7 +239,7 @@ export default function StoryPage() {
                 Book In Person Lesson
               </GoldButton>
             <GoldButton variant="secondary" size="lg" href={BOOKING.FITTING} target="_blank" rel="noopener noreferrer">
-                Book Custom Fitting
+                Book A Free Fitting
               </GoldButton>
             <GoldButton variant="glass" size="lg" href={BOOKING.ONLINE} target="_blank" rel="noopener noreferrer">
                 Book Online Lesson
