@@ -193,10 +193,10 @@ export default function Home() {
               <CrystalCard variant="gold" hover="glow" className="h-full p-0 overflow-hidden">
                 <div className="absolute inset-0">
                   <Image
-                    src="/images/coaching/james-portrait.jpg"
+                    src="/images/profile/james-profile.png"
                     alt="James Whitaker, PGA Professional"
                     fill
-                    className="object-cover object-center opacity-30 grayscale"
+                    className="object-contain object-bottom scale-110 opacity-40 grayscale"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/45" />

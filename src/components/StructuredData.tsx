@@ -104,7 +104,7 @@ const jsonLd = {
       jobTitle: "PGA Professional",
       description:
         "PGA Professional golf coach based in Leeds, Yorkshire, Head of Academy at Oulton Hall Academy. Coaches one-to-one lessons in person at the Leeds facility, online coaching from anywhere, and club fitting using TrackMan-certified equipment analysis.",
-      image: `${SITE_URL}/images/coaching/james-portrait.jpg`,
+      image: `${SITE_URL}/images/profile/james-profile-square.jpg`,
       url: `${SITE_URL}/about`,
       telephone: PHONE,
       email: "james@jwgolf.co.uk",

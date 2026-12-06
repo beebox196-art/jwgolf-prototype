@@ -12,32 +12,39 @@ export default function AboutPage() {
   return (
     <div className="flex-1">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden bg-black">
-        <div className="absolute right-0 top-0 h-full w-full md:w-1/2 opacity-15 md:opacity-25">
+      <section className="relative min-h-[70vh] flex items-center overflow-hidden bg-black">
+        {/* Portrait — James's profile cutout, placed on the right and faded into
+            the black so it sits as a photographic presence rather than a sticker. */}
+        <div className="absolute right-0 bottom-0 h-full w-full md:w-[55%] flex items-end justify-center md:justify-end pointer-events-none">
           <Image
-            src="/images/coaching/james-portrait.jpg"
-            alt="James Whitaker - PGA Professional"
-            fill
-            className="object-cover object-right grayscale"
+            src="/images/profile/james-profile.png"
+            alt="James Whitaker, PGA Professional"
+            width={720}
+            height={686}
+            className="h-[85%] md:h-[92%] w-auto object-contain object-bottom grayscale opacity-40 md:opacity-70 translate-x-[6%]"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+          {/* Stronger fade on desktop so the figure melts into the black and the
+              copy column keeps a clean edge to run into. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/40 md:via-black/55 md:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
         </div>
 
-        <div className="section-container relative z-10 text-center py-20">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-8 h-[1px] bg-accent" />
-            <span className="text-xs tracking-[0.3em] uppercase text-gray-500 font-inter">About</span>
-            <div className="w-8 h-[1px] bg-accent" />
+        <div className="section-container relative z-10 py-20">
+          <div className="md:max-w-[58%]">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-8 h-[1px] bg-accent" />
+              <span className="text-xs tracking-[0.3em] uppercase text-gray-500 font-inter">About</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-playfair font-bold mb-6 text-white">
+              <BlurText text="James Whitaker, PGA" speed={50} delay={300} />
+            </h1>
+            {/* Was nested <p><p>…</p></p> — invalid HTML that React was silently
+                repairing. Flattened to a single paragraph. */}
+            <p className="text-lg sm:text-xl text-gray-400 max-w-xl font-inter leading-relaxed">
+              PGA Professional at Oulton Hall Academy — building better golfers, one clear fix at a time.
+            </p>
           </div>
-          <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 accent-gradient-text">
-            <BlurText text="James Whitaker, PGA" speed={50} delay={300} />
-          </h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto font-inter">
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto font-inter">
-            PGA Professional at Oulton Hall Academy — building better golfers, one clear fix at a time.
-          </p>
-          </p>
         </div>
       </section>
 

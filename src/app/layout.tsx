@@ -26,8 +26,19 @@ interface RootLayoutProps {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jwgolf.co.uk"),
   title: "One Clear Fix Golf Coaching | James Whitaker PGA",
   description: "PGA Professional golf coaching at Oulton Hall Academy, Leeds. One-to-one lessons, online coaching and custom club fitting.",
+  icons: {
+    icon: "/images/profile/james-profile-sm.png",
+    apple: "/images/profile/james-profile-sm.png",
+  },
+  openGraph: {
+    type: "profile",
+    title: "One Clear Fix Golf Coaching | James Whitaker PGA",
+    description: "PGA Professional golf coaching at Oulton Hall Academy, Leeds. One-to-one lessons, online coaching and custom club fitting.",
+    images: ["/images/profile/james-profile-square.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {
